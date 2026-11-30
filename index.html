@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niranjan Kumar Palani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal work page for an operations engineer: exact, calm, shop-floor credible
+   IDEA a plant's visual-management board and A3 improvement sheets
+   PICTURE a results board: every measured improvement drawn as a bar on one scale
+   COLOUR white, black ink, concrete #d8d8d4 planes, safety yellow on the headline saving only
+   TYPE Hanken Grotesk 600/700 display + Hanken Grotesk text
+   LAYOUT title and key figures across the top, results board full width beneath; A3 cards stack on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#ededea);--soft:light-dark(#55554f,#a9a9a3);--plane:light-dark(#d8d8d4,#2a2a28);--plane2:light-dark(#efefec,#222220);--rule:light-dark(#cfcfca,#3a3a37);--bar:light-dark(#111111,#ededea);--yel:#ffe600;--yelink:#111}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:12px max(5vw,16px)}
+nav b{font-weight:700;letter-spacing:-.01em}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a{text-decoration:none;color:var(--soft)}
+nav ul a:hover,nav ul a:focus-visible{color:var(--ink);text-decoration:underline}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+h2{font-size:clamp(28px,3.4vw,38px);font-weight:700}
+h3{font-size:22px;font-weight:600;line-height:1.2}
+p{margin:0}
+.lead{font-size:17px;max-width:62ch;color:var(--soft);margin-top:14px}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px 48px;align-items:end}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover,.btn:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.keys div{padding:12px 10px 0 0}
+.keys strong{display:block;font-size:clamp(24px,3vw,34px);font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.keys span{font-size:14px;color:var(--soft);display:block;line-height:1.35}
+.keys .hit strong{background:var(--yel);color:var(--yelink);padding:0 6px;display:inline-block}
+.board{margin-top:clamp(28px,4vw,44px);background:var(--plane);padding:clamp(18px,3vw,32px)}
+.bhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;align-items:baseline;margin-bottom:16px}
+.bhead h2{font-size:clamp(22px,2.6vw,28px)}
+.bhead p{font-size:14px;color:var(--soft)}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 110px;gap:14px;align-items:center}
+.row .lab{font-size:15px;line-height:1.3}
+.row .lab small{display:block;color:var(--soft);font-size:13px}
+.track{position:relative;height:22px;background:var(--plane2)}
+.fill{position:absolute;left:0;top:0;bottom:0;background:var(--bar)}
+.ext{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,var(--bar) 0 3px,transparent 3px 7px)}
+.row .val{font-weight:700;font-size:17px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.scale{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 110px;gap:14px;margin-top:6px;font-size:13px;color:var(--soft)}
+.scale div:nth-child(2){display:flex;justify-content:space-between}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:24px}
+.sec-h p{color:var(--soft);max-width:52ch}
+.a3{border:1.5px solid var(--ink);margin-bottom:22px;background:var(--bg)}
+.a3 header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;padding:16px 20px;border-bottom:1.5px solid var(--ink);align-items:baseline}
+.a3 header p{font-size:14px;color:var(--soft)}
+.a3 .role{padding:10px 20px;background:var(--plane2);font-size:15px;border-bottom:1px solid var(--rule)}
+.a3 .role b{font-weight:600}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr)}
+.cols>div{padding:16px 20px}
+.cols>div+div{border-left:1px solid var(--rule)}
+.cols h4{margin:0 0 6px;font-size:14px;font-weight:600;color:var(--soft)}
+.cols ul{margin:0;padding-left:18px}
+.cols li{margin-bottom:4px}
+.res{display:flex;flex-direction:column;gap:12px}
+.big{font-size:clamp(30px,3.4vw,40px);font-weight:700;letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.big.hl{background:var(--yel);color:var(--yelink);padding:2px 6px;align-self:flex-start}
+.ba{display:grid;gap:6px;font-size:14px}
+.ba div{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:8px;align-items:center}
+.ba i{display:block;height:14px;background:var(--bar)}
+.ba i.before{background:color-mix(in srgb,var(--bar) 35%,transparent)}
+.ba span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.extra{margin:0;padding:12px 20px;border-top:1px solid var(--rule);font-size:15px}
+.kzs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.kz{background:var(--plane2);padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.kz h3{font-size:19px}
+.award{align-self:flex-start;font-size:14px;font-weight:600;border:1.5px solid var(--ink);padding:3px 10px}
+.award.hl{background:var(--yel);color:var(--yelink);border-color:var(--yel)}
+.kz .meta{font-size:14px;color:var(--soft)}
+.kz .ba{max-width:420px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding:0 20px 16px}
+.tags span{font-size:13px;border:1px solid var(--rule);padding:2px 8px}
+.timeline{display:flex;height:56px;border-top:2px solid var(--ink)}
+.timeline div{border-right:2px solid var(--bg);padding:8px 8px 0;font-size:13px;font-weight:600;line-height:1.2;overflow:hidden}
+.timeline div:nth-child(odd){background:var(--plane)}
+.timeline div:nth-child(even){background:color-mix(in srgb,var(--plane) 55%,var(--bg))}
+.timeline div:last-child{background:var(--ink);color:var(--bg)}
+.years{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin:6px 0 22px}
+.jobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.jobs article{border-top:1px solid var(--rule);padding-top:12px}
+.jobs h3{font-size:18px}
+.jobs .meta{font-size:14px;color:var(--soft);margin:4px 0 8px}
+.jobs ul{margin:0;padding-left:18px;font-size:15px}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.skills div{background:var(--plane2);padding:16px}
+.skills h3{font-size:17px;margin-bottom:8px}
+.skills p{font-size:15px;color:var(--soft)}
+.contact{background:var(--ink);color:var(--bg)}
+.contact .btn{border-color:var(--bg)}
+.contact .btn.solid{background:var(--yel);color:var(--yelink);border-color:var(--yel)}
+.contact dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:20px 0 0;font-size:16px}
+.contact dt{opacity:.7}
+.contact dd{margin:0;overflow-wrap:anywhere}
+footer{font-size:13px;color:var(--soft);padding:16px max(5vw,16px)}
+@media(max-width:900px){.jobs,.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cols>div:last-child{grid-column:1/-1;border-left:0;border-top:1px solid var(--rule)}}
+@media(max-width:700px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row,.scale{grid-template-columns:minmax(0,1fr) 88px}.row .lab{grid-column:1/-1}.scale div:first-child{display:none}.cols{grid-template-columns:minmax(0,1fr)}.cols>div+div{border-left:0;border-top:1px solid var(--rule)}.jobs,.skills,.kzs{grid-template-columns:minmax(0,1fr)}.timeline div{font-size:0}.keys strong{font-size:24px}}
+@media(prefers-reduced-motion:no-preference){.fill,.ext{transform-origin:left;animation:grow .9s ease-out both}@keyframes grow{from{transform:scaleX(0)}}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap"><b>Niranjan Kumar Palani</b>
+<ul><li><a href="#results">Results</a></li><li><a href="#work">Case studies</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+
+<header class="band" id="results"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Industrial Engineer making plants run leaner</h1>
+      <p class="lead">Operational Excellence consultant with 4+ years in steel, textile and apparel manufacturing. I work on TPM and JIPM, Quality Circles, Kaizen and work study, and I build the KPI dashboards that teams use to track losses every day.</p>
+      <div class="btns"><a class="btn solid" href="#work">See case studies</a><a class="btn" href="https://www.linkedin.com/in/niranjan-kumar-palani">LinkedIn</a></div>
+    </div>
+    <div class="keys">
+      <div class="hit"><strong>2×</strong><span>output per shift, same 8-person team</span></div>
+      <div><strong>−42%</strong><span>ageing WIP in Cut–Stitch–Pack</span></div>
+      <div><strong>4+ yrs</strong><span>on the shop floor, 4 companies</span></div>
+    </div>
+  </div>
+  <section class="board" aria-labelledby="bh">
+    <div class="bhead"><h2 id="bh">Measured improvements, on one scale</h2><p>Improvement in %, in the better direction each time. A hatched end marks the top of a range.</p></div>
+    <div class="rows" id="rows"></div>
+    <div class="scale"><div></div><div id="ticks"></div><div></div></div>
+    <p class="note">Figures come from my project results at Trident, Zen International and an LFC client engagement. Client names are withheld.</p>
+  </section>
+</div></header>
+
+<section class="band" id="work" style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><h2>Case studies</h2><p>Each one is laid out like an A3 improvement sheet: the problem, what we did, what changed. My own role is stated on every card.</p></div>
+  <div id="cases"></div>
+  <div class="sec-h" style="margin-top:40px"><h3 style="font-size:clamp(22px,2.6vw,28px)">CII award kaizens, Bhopal 2025</h3><p>I was the project co-ordinator for both, and part of the Trident team that presented them at the CII meet. Plant teams ran the changes; I co-ordinated the work with my manager in Business Excellence and prepared the analysis, savings calculation and decks.</p></div>
+  <div class="kzs" id="support"></div>
+</div></section>
+
+<section class="band" id="experience" style="background:var(--plane2)"><div class="wrap">
+  <div class="sec-h"><h2>Experience</h2><p>Aug 2022 to today, drawn to scale.</p></div>
+  <div class="timeline" id="tl"></div>
+  <div class="years" id="yrs"></div>
+  <div class="jobs" id="jobs"></div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+  <div class="sec-h"><h2>Skills and methods</h2></div>
+  <div class="skills">
+    <div><h3>Improvement methods</h3><p>TPM (all pillars, JIPM), Lean, Kaizen, 5S, SMED, Value Stream Mapping, Six Sigma (DMAIC), Quality Circles (12-step, 7 QC tools)</p></div>
+    <div><h3>Industrial engineering</h3><p>Time and motion study, work measurement (SAM), method study, line balancing, takt time, capacity planning, operation bulletins</p></div>
+    <div><h3>Problem solving</h3><p>Why-Why, 4M, Pareto, FMEA, phenomenon–mechanism analysis, MTBF/MTTR, SABC breakdown analysis</p></div>
+    <div><h3>Data and tools</h3><p>Advanced Excel (Power Query, pivots), Google Sheets and Apps Script dashboards, Power BI, basic SQL, PowerPoint, Canva</p></div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Let's talk about your plant's losses</h2>
+  <p style="margin-top:12px;opacity:.8;max-width:60ch">I'm open to Operational Excellence, Business Excellence and Industrial Engineering roles.</p>
+  <div class="btns"><a class="btn solid" href="mailto:niranjankumarpalani@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/niranjan-kumar-palani">LinkedIn</a></div>
+  <dl><dt>Email</dt><dd>niranjankumarpalani@gmail.com</dd><dt>Phone</dt><dd>+91 90303 55417</dd><dt>LinkedIn</dt><dd>linkedin.com/in/niranjan-kumar-palani</dd></dl>
+</div></section>
+<footer>© Niranjan Kumar Palani · Operational Excellence Consultant | Industrial Engineer | TPM &amp; Lean · Chittoor</footer>
+
+<script>
+{
+const results=[
+ {l:"Output per shift, 8-person team",s:"Trident CSP · 1,200 → 2,400 sets",lo:100,dir:"+"},
+ {l:"Productivity per person, bath programme",s:"Trident CSP · one person freed",lo:42,dir:"+"},
+ {l:"Ageing WIP",s:"Trident CSP · 105 → 61, Jun 2025 – Jan 2026",lo:(105-60.8)/105*100,dir:"−"},
+ {l:"Productivity per person, Lux Wash",s:"Trident CSP · 2,375 → 3,166 pcs",lo:(3166-2375)/2375*100,dir:"+"},
+ {l:"Total WIP",s:"Trident CSP · 290 → 199, Jun 2025 – Jan 2026",lo:(290-198.6)/290*100,dir:"−"},
+ {l:"Trolley defects, Cut–Stitch–Pack",s:"Trident · 0.86% → 0.52%",lo:(0.86-0.52)/0.86*100,dir:"−"},
+ {l:"Manpower utilisation, carton packing",s:"Trident",lo:25,dir:"+"},
+ {l:"Loom breakages",s:"Trident",lo:22,dir:"−"},
+ {l:"Line productivity",s:"Zen International",lo:12,hi:15,dir:"+"},
+ {l:"OEE",s:"Trident · TPM and Model Machine",lo:10,hi:12,dir:"+"},
+ {l:"Equipment reliability",s:"Trident · MTBF/MTTR",lo:13,dir:"+"},
+ {l:"Workforce efficiency",s:"Zen · same headcount",lo:10,dir:"+"},
+ {l:"Loom efficiency",s:"Trident",lo:9,dir:"+"},
+ {l:"Material wastage",s:"Zen International",lo:8,hi:10,dir:"−"},
+ {l:"Furnace cycle time",s:"LFC steel client · potential",lo:5.5,dir:"−"},
+ {l:"Furnace output (MPM)",s:"LFC steel client · potential",lo:5.1,dir:"+"}
+];
+const max=100,fmt=v=>(v>=20?Math.round(v):Math.round(v*10)/10).toString().replace(/\.0$/,"");
+document.getElementById("rows").innerHTML=results.map(r=>{
+  const w=r.lo/max*100,e=r.hi?(r.hi-r.lo)/max*100:0;
+  const v=r.dir+fmt(r.lo)+(r.hi?"–"+fmt(r.hi):"")+"%";
+  return `<div class="row"><div class="lab">${r.l}<small>${r.s}</small></div><div class="track" role="img" aria-label="${r.l}: ${v}"><span class="fill" style="width:${w}%"></span>${e?`<span class="ext" style="left:${w}%;width:${e}%"></span>`:""}</div><div class="val">${v}</div></div>`;
+}).join("");
+document.getElementById("ticks").innerHTML=[0,25,50,75,100].map(t=>`<span>${t}%</span>`).join("");
+
+const cases=[
+ {t:"Doubling output in Cut–Stitch–Pack",org:"Trident Group · Jun 2025 – Jan 2026",team:true,
+  role:"Worked on the time studies, capacity analysis and layout redesign with the CSP team.",
+  ctx:"Gap analysis showed low productivity per person caused 26% of the section's production loss. Manpower was deployed unevenly across programmes.",
+  how:["Time studies for every article and operation; manpower deployed by SAM","Layout redesigned for each programme from time-study and motion analysis","Hourly output tracking and shift-wise reviews; method and ergonomic study for checkers below 80% efficiency"],
+  ba:[1200,2400," sets a shift",""],sub:"with the same 8 people. Bath programme PPP up 42% (one person freed); Lux Wash PPP 2,375 → 3,166 (+33%).",
+  extra:"I also co-ordinated the section's WIP-reduction project: total WIP fell from 290 to 199 (−32%) and ageing WIP from 105 to 61 (−42%), Jun 2025 – Jan 2026.",
+  tags:["Time study","SAM","Layout","Line balancing"]},
+ {t:"Trolley defect reduction in Cut–Stitch–Pack",org:"Trident Group · Aug 2025",team:true,
+  role:"Facilitated the Quality Circle team (12-step method, 7 QC tools).",
+  ctx:"Trolley failures traced to inconsistent stitching patterns and thread strength.",
+  how:["FMEA on trolley failure modes","Standard stitching templates","Inspection checkpoints and poka-yoke checks"],
+  ba:[0.86,0.52,"%","% defects"],sub:"defect rate, with smoother production flow",tags:["Quality Circle","FMEA","Poka-yoke"]},
+ {t:"Breakage reduction in the loom shed",org:"Trident Group · Jul 2025",team:true,
+  role:"Project co-ordinator, working with the loom-shed team on the analysis and standards.",
+  ctx:"Frequent cheera, crack and groundpile breakages were stopping looms and costing efficiency.",
+  how:["Pareto and 5-Why on loom stoppage reports","Standard beam-tension and air-pressure settings for each fabric category","Operator skill matrix and visual SOPs"],
+  big:"−22%",sub:"breakages, and loom efficiency up 9%",tags:["RCA","TPM","Standard work"]},
+ {t:"Manpower utilisation in carton packing",org:"Trident Group · Sep 2025",team:true,
+  role:"Conducted the method and time studies and the rebalanced task plan.",
+  ctx:"Uneven workloads, long walking distances and idle time in carton packing.",
+  how:["Method and time study of each task","Tasks rebalanced, with multi-skill rotation","Workstation layout redesigned for reach zones and shorter walks"],
+  big:"+25%",sub:"manpower utilisation, with less idle time per shift",tags:["Work study","Line balancing","Layout"]},
+ {t:"Furnace charge-recipe optimisation",org:"LFC · steel TMT and wire-rod client · 2026",team:false,
+  role:"Own the furnace and raw-material yard workstream (4 induction furnaces, 2 plants).",
+  ctx:"Furnace output (MPM), power per tonne (PTU) and cycle time had clear room to improve.",
+  how:["Loss analysis on MPM, PTU, load factor and burning loss","Charge-mix study of scrap, sponge and pellets","Weekly performance reviews with engagement leadership"],
+  big:"+5.1%",sub:"MPM improvement potential, and 5.5% shorter furnace cycle time",tags:["TPM / JIPM","Loss analysis","Steel"]},
+ {t:"Dead stock and furnace loss reduction",org:"LFC · steel TMT and wire-rod client · 2026",team:false,
+  role:"Set up inventory norms and ran RCAs for the furnace and raw-material yard.",
+  ctx:"Raw-material stock needed reorder norms, and furnace losses came from breakdowns, off-heats and burning loss.",
+  how:["Minimum-stock and reorder levels for critical raw materials","Weekly scrap-segregation audits to control phosphorus and sulphur","RCAs (Why-Why, 4M), plus a refractory vendor change backed by lining-life analysis"],
+  big:"Lower",sub:"dead stock and furnace losses; a plant-wide KPI dashboard tracks them daily",tags:["Inventory","RCA","Dashboards"]},
+ {t:"Productivity through work study",org:"Zen International · 2024–25",team:false,
+  role:"Industrial Engineer for the line.",
+  ctx:"Capacity gaps and uneven manpower allocation across lines.",
+  how:["Work studies and capacity-gap analysis","Manpower allocation and line balancing at the same headcount","Consumption-optimisation projects"],
+  big:"+12–15%",sub:"line productivity; 10% better workforce efficiency and 8–10% less wastage",tags:["Work study","Capacity planning"]}
+];
+const support=[
+ {t:"Water and steam saving on the pad-steam dyeing machine",org:"Trident process house · 2025",award:"Special Prize · CII meet, Bhopal 2025",hl:true,
+  ctx:"Chamber M-16 took 5 L/kg of chilled water to hold its temperature, so the machine used 14 L of water per kg of fabric.",
+  how:"Closed the M-16 supply and fed it by counter-flow from M-17, with chilled water moved to M-17 at 3 L/kg; flow meters, SOP update, operator training and daily checks to hold the gain.",
+  ba:[14,10," L/kg",""],res:"water per kg of fabric (2 L chilled + 2 L normal saved); steam down 0.11 kg/kg. Projected saving ₹74 lakh a year and about 3 t CO₂."},
+ {t:"Potentiometer failures on loom-shed doff trolleys",org:"Trident weaving · May 2025",award:"Participation prize · CII meet, Bhopal 2025",
+  ctx:"A rigid plate passed handle and floor jerks straight to the trolley's potentiometer, which failed every 10–15 days (8 replacements a year at ₹20,000 each).",
+  how:"5-Why and 4M analysis; replaced the rigid plate with a flexible, spring-type mounting plate; SOP, electrician training, and marking and locking of the potentiometer.",
+  ba:[8,0," a year"," failures"],res:"potentiometer failures, none in the first month after the change. Projected saving ₹2.7 lakh a year in spares and labour."}
+];
+const baHTML=b=>{const m=Math.max(b[0],b[1]),u=b[2],f=v=>v.toLocaleString("en-IN");return `<div class="ba"><div><span>Before</span><i class="before" style="width:${b[0]/m*100}%"></i><span>${f(b[0])}${u}</span></div><div><span>After</span><i style="width:${Math.max(b[1]/m*100,0.5)}%"></i><span>${f(b[1])}${u}</span></div></div>`};
+document.getElementById("cases").innerHTML=cases.map(c=>`<article class="a3">
+ <header><h3>${c.t}</h3><p>${c.org}${c.team?" · team project":""}</p></header>
+ <p class="role"><b>My role:</b> ${c.role}</p>
+ <div class="cols">
+  <div><h4>Problem</h4><p>${c.ctx}</p></div>
+  <div><h4>What we did</h4><ul>${c.how.map(h=>`<li>${h}</li>`).join("")}</ul></div>
+  <div class="res"><h4 style="margin:0">Result</h4>${c.ba?baHTML(c.ba):`<span class="big${c.hl?" hl":""}">${c.big}</span>`}<p>${c.sub}</p></div>
+ </div>${c.extra?`<p class="extra">${c.extra}</p>`:""}
+ <div class="tags">${c.tags.map(t=>`<span>${t}</span>`).join("")}</div>
+</article>`).join("");
+
+document.getElementById("support").innerHTML=support.map(k=>`<article class="kz"><span class="award${k.hl?" hl":""}">${k.award}</span><h3>${k.t}</h3><p class="meta">${k.org}</p><p><b>Problem.</b> ${k.ctx}</p><p><b>Fix.</b> ${k.how}</p>${baHTML(k.ba)}<p>${k.res}</p></article>`).join("");
+const start=new Date(2022,7,1),end=new Date(2026,11,1),span=end-start;
+const jobs=[
+ {n:"Shahi Exports",r:"Executive – Industrial Engineer",p:"Aug 2022 – Nov 2023 · Kuppam",s:new Date(2022,7,1),e:new Date(2023,11,1),
+  b:["SAM through time and motion studies","Sewing lines balanced to takt time","Tailor efficiency up 10%"]},
+ {n:"Zen International",r:"Executive – Industrial Engineer",p:"Jan 2024 – Mar 2025 · Sri City",s:new Date(2024,0,1),e:new Date(2025,3,1),
+  b:["Line productivity up 12–15%","Workforce efficiency up 10%","Material wastage down 8–10%"]},
+ {n:"Trident Group",r:"Functional Lead – Business Excellence",p:"Apr 2025 – Jun 2026 · Budhni",s:new Date(2025,3,1),e:new Date(2026,6,1),
+  b:["CSP output per shift doubled with the same team","PPP up 42% (bath) and 33% (Lux Wash)","Part of the team that won at CII Bhopal 2025"]},
+ {n:"Levers for Change",r:"Associate Consultant – Operational Excellence",p:"Jul 2026 – present · Indore",s:new Date(2026,6,1),e:end,
+  b:["Furnace and raw-material yard workstream","JIPM pillars: JH, PM, QM, SHE, KK","Plant-wide KPI dashboards"]}
+];
+let prev=start;
+document.getElementById("tl").innerHTML=jobs.map(j=>{
+  const gap=(j.s-prev)/span*100,w=(j.e-j.s)/span*100;prev=j.e;
+  return (gap>0.5?`<span style="width:${gap}%" aria-hidden="true"></span>`:"")+`<div style="width:${w}%" title="${j.n}">${j.n}</div>`;
+}).join("");
+document.getElementById("yrs").innerHTML=[2022,2023,2024,2025,2026].map(y=>`<span>${y}</span>`).join("");
+document.getElementById("jobs").innerHTML=jobs.map(j=>`<article><h3>${j.n}</h3><p class="meta">${j.r}<br>${j.p}</p><ul>${j.b.map(x=>`<li>${x}</li>`).join("")}</ul></article>`).join("");
+}
+</script>
+</body>
+</html>
