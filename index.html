@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Niranjan Kumar Palani</title>
+<meta name="description" content="Operational Excellence consultant and Industrial Engineer with 4+ years in steel, textile and apparel manufacturing. TPM, Lean, Kaizen, work study and KPI dashboards.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Niranjan Kumar Palani · Operational Excellence | Industrial Engineer">
+<meta property="og:description" content="Measured shop-floor improvements in steel, textile and apparel plants: TPM, Lean, Kaizen and work study.">
+<meta property="og:url" content="https://niranjankumarpalani.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -172,7 +177,7 @@ footer{font-size:13px;color:var(--soft);padding:16px max(5vw,16px)}
   <h2>Let's talk about your plant's losses</h2>
   <p style="margin-top:12px;opacity:.8;max-width:60ch">I'm open to Operational Excellence, Business Excellence and Industrial Engineering roles.</p>
   <div class="btns"><a class="btn solid" href="mailto:niranjankumarpalani@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/niranjan-kumar-palani">LinkedIn</a></div>
-  <dl><dt>Email</dt><dd>niranjankumarpalani@gmail.com</dd><dt>Phone</dt><dd>+91 90303 55417</dd><dt>LinkedIn</dt><dd>linkedin.com/in/niranjan-kumar-palani</dd></dl>
+  <dl><dt>Email</dt><dd>niranjankumarpalani@gmail.com</dd><dt>Phone</dt><dd>+91 90303 55417</dd><dt>LinkedIn</dt><dd>linkedin.com/in/niranjan-kumar-palani</dd><dt>Notice period</dt><dd>30 days</dd><dt>Location</dt><dd>Chittoor, Andhra Pradesh · open to relocation</dd></dl>
 </div></section>
 <footer>© Niranjan Kumar Palani · Operational Excellence Consultant | Industrial Engineer | TPM &amp; Lean · Chittoor</footer>
 
@@ -193,10 +198,11 @@ const results=[
  {l:"Workforce efficiency",s:"Zen · same headcount",lo:10,dir:"+"},
  {l:"Loom efficiency",s:"Trident",lo:9,dir:"+"},
  {l:"Material wastage",s:"Zen International",lo:8,hi:10,dir:"−"},
+ {l:"Dead stock",s:"LFC steel client · ₹2 Cr reduced",lo:6.25,dir:"−"},
  {l:"Furnace cycle time",s:"LFC steel client · potential",lo:5.5,dir:"−"},
  {l:"Furnace output (MPM)",s:"LFC steel client · potential",lo:5.1,dir:"+"}
 ];
-const max=100,fmt=v=>(v>=20?Math.round(v):Math.round(v*10)/10).toString().replace(/\.0$/,"");
+const max=100,fmt=v=>(v>=20?Math.round(v):Math.round(v*100)/100).toString().replace(/\.0$/,"");
 document.getElementById("rows").innerHTML=results.map(r=>{
   const w=r.lo/max*100,e=r.hi?(r.hi-r.lo)/max*100:0;
   const v=r.dir+fmt(r.lo)+(r.hi?"–"+fmt(r.hi):"")+"%";
@@ -236,7 +242,7 @@ const cases=[
   role:"Set up inventory norms and ran RCAs for the furnace and raw-material yard.",
   ctx:"Raw-material stock needed reorder norms, and furnace losses came from breakdowns, off-heats and burning loss.",
   how:["Minimum-stock and reorder levels for critical raw materials","Weekly scrap-segregation audits to control phosphorus and sulphur","RCAs (Why-Why, 4M), plus a refractory vendor change backed by lining-life analysis"],
-  big:"Lower",sub:"dead stock and furnace losses; a plant-wide KPI dashboard tracks them daily",tags:["Inventory","RCA","Dashboards"]},
+  big:"−₹2 Cr",sub:"dead stock (6.25%). Raw-material downtime down 90% month on month, and OPE about 3 points above October; a plant-wide KPI dashboard tracks them daily",tags:["Inventory","RCA","Dashboards"]},
  {t:"Productivity through work study",org:"Zen International · 2024–25",team:false,
   role:"Industrial Engineer for the line.",
   ctx:"Capacity gaps and uneven manpower allocation across lines.",
