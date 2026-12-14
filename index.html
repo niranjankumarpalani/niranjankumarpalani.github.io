@@ -4,292 +4,487 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Niranjan Kumar Palani</title>
-<meta name="description" content="Operational Excellence consultant and Industrial Engineer with 4+ years in steel, textile and apparel manufacturing. TPM, Lean, Kaizen, work study and KPI dashboards.">
+<meta name="description" content="Operational Excellence consultant and Industrial Engineer with 4+ years in steel, textile and apparel manufacturing. TPM, Lean, Kaizen, Quality Circles, work study and KPI dashboards.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Niranjan Kumar Palani · Operational Excellence | Industrial Engineer">
 <meta property="og:description" content="Measured shop-floor improvements in steel, textile and apparel plants: TPM, Lean, Kaizen and work study.">
 <meta property="og:url" content="https://niranjankumarpalani.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE personal work page for an operations engineer: exact, calm, shop-floor credible
-   IDEA a plant's visual-management board and A3 improvement sheets
-   PICTURE a results board: every measured improvement drawn as a bar on one scale
-   COLOUR white, black ink, concrete #d8d8d4 planes, safety yellow on the headline saving only
-   TYPE Hanken Grotesk 600/700 display + Hanken Grotesk text
-   LAYOUT title and key figures across the top, results board full width beneath; A3 cards stack on phones */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#ededea);--soft:light-dark(#55554f,#a9a9a3);--plane:light-dark(#d8d8d4,#2a2a28);--plane2:light-dark(#efefec,#222220);--rule:light-dark(#cfcfca,#3a3a37);--bar:light-dark(#111111,#ededea);--yel:#ffe600;--yelink:#111}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+/* IDEA a plant's visual-management board you can operate: filter results, open A3s, balance a line */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161615);--ink:light-dark(#111111,#ededea);--soft:light-dark(#55554f,#a9a9a3);--plane:light-dark(#d8d8d4,#2a2a28);--plane2:light-dark(#efefec,#1f1f1d);--rule:light-dark(#cfcfca,#3a3a37);--yel:#ffe600;--yelink:#111;--red:light-dark(#c4320a,#ff7a4d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
-nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:12px max(5vw,16px)}
-nav b{font-weight:700;letter-spacing:-.01em}
-nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0;font-size:15px}
-nav ul a{text-decoration:none;color:var(--soft)}
-nav ul a:hover,nav ul a:focus-visible{color:var(--ink);text-decoration:underline}
-h1,h2,h3{line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,5vw,52px);font-weight:700}
-h2{font-size:clamp(28px,3.4vw,38px);font-weight:700}
-h3{font-size:22px;font-weight:600;line-height:1.2}
-p{margin:0}
-.lead{font-size:17px;max-width:62ch;color:var(--soft);margin-top:14px}
-.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px 48px;align-items:end}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);text-decoration:none;font-weight:600;font-size:15px}
-.btn.solid{background:var(--ink);color:var(--bg)}
-.btn:hover,.btn:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
-.keys div{padding:12px 10px 0 0}
-.keys strong{display:block;font-size:clamp(24px,3vw,34px);font-weight:700;letter-spacing:-.02em;white-space:nowrap}
-.keys span{font-size:14px;color:var(--soft);display:block;line-height:1.35}
-.keys .hit strong{background:var(--yel);color:var(--yelink);padding:0 6px;display:inline-block}
-.board{margin-top:clamp(28px,4vw,44px);background:var(--plane);padding:clamp(18px,3vw,32px)}
-.bhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;align-items:baseline;margin-bottom:16px}
-.bhead h2{font-size:clamp(22px,2.6vw,28px)}
-.bhead p{font-size:14px;color:var(--soft)}
-.rows{display:grid;gap:10px}
-.row{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 110px;gap:14px;align-items:center}
-.row .lab{font-size:15px;line-height:1.3}
-.row .lab small{display:block;color:var(--soft);font-size:13px}
-.track{position:relative;height:22px;background:var(--plane2)}
-.fill{position:absolute;left:0;top:0;bottom:0;background:var(--bar)}
-.ext{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,var(--bar) 0 3px,transparent 3px 7px)}
-.row .val{font-weight:700;font-size:17px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
-.scale{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 110px;gap:14px;margin-top:6px;font-size:13px;color:var(--soft)}
-.scale div:nth-child(2){display:flex;justify-content:space-between}
-.note{font-size:13px;color:var(--soft);margin-top:14px}
-.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:24px}
-.sec-h p{color:var(--soft);max-width:52ch}
-.a3{border:1.5px solid var(--ink);margin-bottom:22px;background:var(--bg)}
-.a3 header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;padding:16px 20px;border-bottom:1.5px solid var(--ink);align-items:baseline}
-.a3 header p{font-size:14px;color:var(--soft)}
-.a3 .role{padding:10px 20px;background:var(--plane2);font-size:15px;border-bottom:1px solid var(--rule)}
-.a3 .role b{font-weight:600}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr)}
-.cols>div{padding:16px 20px}
-.cols>div+div{border-left:1px solid var(--rule)}
-.cols h4{margin:0 0 6px;font-size:14px;font-weight:600;color:var(--soft)}
-.cols ul{margin:0;padding-left:18px}
-.cols li{margin-bottom:4px}
-.res{display:flex;flex-direction:column;gap:12px}
-.big{font-size:clamp(30px,3.4vw,40px);font-weight:700;letter-spacing:-.02em;line-height:1;white-space:nowrap}
-.big.hl{background:var(--yel);color:var(--yelink);padding:2px 6px;align-self:flex-start}
-.ba{display:grid;gap:6px;font-size:14px}
-.ba div{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:8px;align-items:center}
-.ba i{display:block;height:14px;background:var(--bar)}
-.ba i.before{background:color-mix(in srgb,var(--bar) 35%,transparent)}
-.ba span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.extra{margin:0;padding:12px 20px;border-top:1px solid var(--rule);font-size:15px}
-.kzs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.kz{background:var(--plane2);padding:18px 20px;display:flex;flex-direction:column;gap:10px}
-.kz h3{font-size:19px}
-.award{align-self:flex-start;font-size:14px;font-weight:600;border:1.5px solid var(--ink);padding:3px 10px}
-.award.hl{background:var(--yel);color:var(--yelink);border-color:var(--yel)}
-.kz .meta{font-size:14px;color:var(--soft)}
-.kz .ba{max-width:420px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;padding:0 20px 16px}
-.tags span{font-size:13px;border:1px solid var(--rule);padding:2px 8px}
-.timeline{display:flex;height:56px;border-top:2px solid var(--ink)}
-.timeline div{border-right:2px solid var(--bg);padding:8px 8px 0;font-size:13px;font-weight:600;line-height:1.2;overflow:hidden}
-.timeline div:nth-child(odd){background:var(--plane)}
-.timeline div:nth-child(even){background:color-mix(in srgb,var(--plane) 55%,var(--bg))}
-.timeline div:last-child{background:var(--ink);color:var(--bg)}
-.years{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin:6px 0 22px}
-.jobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.jobs article{border-top:1px solid var(--rule);padding-top:12px}
-.jobs h3{font-size:18px}
-.jobs .meta{font-size:14px;color:var(--soft);margin:4px 0 8px}
-.jobs ul{margin:0;padding-left:18px;font-size:15px}
-.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.skills div{background:var(--plane2);padding:16px}
-.skills h3{font-size:17px;margin-bottom:8px}
-.skills p{font-size:15px;color:var(--soft)}
-.contact{background:var(--ink);color:var(--bg)}
-.contact .btn{border-color:var(--bg)}
-.contact .btn.solid{background:var(--yel);color:var(--yelink);border-color:var(--yel)}
-.contact dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:20px 0 0;font-size:16px}
-.contact dt{opacity:.7}
-.contact dd{margin:0;overflow-wrap:anywhere}
-footer{font-size:13px;color:var(--soft);padding:16px max(5vw,16px)}
-@media(max-width:900px){.jobs,.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cols>div:last-child{grid-column:1/-1;border-left:0;border-top:1px solid var(--rule)}}
-@media(max-width:700px){.top{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.row,.scale{grid-template-columns:minmax(0,1fr) 88px}.row .lab{grid-column:1/-1}.scale div:first-child{display:none}.cols{grid-template-columns:minmax(0,1fr)}.cols>div+div{border-left:0;border-top:1px solid var(--rule)}.jobs,.skills,.kzs{grid-template-columns:minmax(0,1fr)}.timeline div{font-size:0}.keys strong{font-size:24px}}
-@media(prefers-reduced-motion:no-preference){.fill,.ext{transform-origin:left;animation:grow .9s ease-out both}@keyframes grow{from{transform:scaleX(0)}}}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:700}h2{font-size:clamp(28px,4vw,40px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}section{padding:72px 0;border-top:1px solid var(--rule)}
+.lead{color:var(--soft);max-width:66ch;margin:10px 0 24px}
+button{font:inherit;color:inherit;cursor:pointer}
+.chip{border:1.5px solid var(--ink);background:none;border-radius:999px;padding:9px 16px;min-height:44px;font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.rv{opacity:0;transform:translateY(28px) scale(.98);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+h2{position:relative;display:inline-block}h2::after{content:'';position:absolute;left:0;bottom:-8px;height:5px;width:0;background:var(--yel);border-radius:3px;transition:width .9s .2s cubic-bezier(.2,.8,.2,1)}h2.in::after{width:64px}
+.chip,.btn{transition:transform .18s,background .2s,color .2s,box-shadow .18s}.chip:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 3px 0 var(--ink)}.chip:active,.btn:active{transform:translateY(1px);box-shadow:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+
+<style>
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--yel);z-index:30}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;align-items:center;gap:12px;height:60px}
+nav b{font-weight:800;white-space:nowrap}
+nav .links{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav .links a{flex:none;color:var(--soft);text-decoration:none;padding:8px 10px;border-radius:8px;font-weight:600;font-size:15px;white-space:nowrap}
+nav .links a.on{color:var(--ink);background:var(--plane2)}
+#theme{display:grid;place-items:center;background:none;border:1.5px solid var(--rule);border-radius:999px;width:44px;height:44px;flex:none}
+@media(max-width:720px){nav b{display:none}nav .links{margin-left:0}}
+</style>
+<div id="bar"></div>
 <nav aria-label="Sections"><div class="wrap"><b>Niranjan Kumar Palani</b>
-<ul><li><a href="#results">Results</a></li><li><a href="#work">Case studies</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+<div class="links"><a href="#results">Results</a><a href="#work">Case studies</a><a href="#lab">Line lab</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+<button id="theme" aria-label="Switch light or dark theme" title="Theme"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div></nav>
 
-<header class="band" id="results"><div class="wrap">
-  <div class="top">
-    <div>
-      <h1>Industrial Engineer making plants run leaner</h1>
-      <p class="lead">Operational Excellence consultant with 4+ years in steel, textile and apparel manufacturing. I work on TPM and JIPM, Quality Circles, Kaizen and work study, and I build the KPI dashboards that teams use to track losses every day.</p>
-      <div class="btns"><a class="btn solid" href="#work">See case studies</a><a class="btn" href="https://www.linkedin.com/in/niranjan-kumar-palani">LinkedIn</a></div>
-    </div>
-    <div class="keys">
-      <div class="hit"><strong>2×</strong><span>output per shift, same 8-person team</span></div>
-      <div><strong>−42%</strong><span>ageing WIP in Cut–Stitch–Pack</span></div>
-      <div><strong>4+ yrs</strong><span>on the shop floor, 4 companies</span></div>
-    </div>
-  </div>
-  <section class="board" aria-labelledby="bh">
-    <div class="bhead"><h2 id="bh">Measured improvements, on one scale</h2><p>Improvement in %, in the better direction each time. A hatched end marks the top of a range.</p></div>
-    <div class="rows" id="rows"></div>
-    <div class="scale"><div></div><div id="ticks"></div><div></div></div>
-    <p class="note">Figures come from my project results at Trident, Zen International and an LFC client engagement. Client names are withheld.</p>
-  </section>
-</div></header>
+<style>
+header.hero{position:relative;overflow:hidden;padding:64px 0 96px;background:var(--plane2)}
+.hero .g{position:relative;z-index:1}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:44px 44px;opacity:.45;animation:pan 18s linear infinite;mask-image:linear-gradient(180deg,#000,transparent 85%)}
+@keyframes pan{to{background-position:44px 44px}}
+.belt{position:absolute;left:0;right:0;bottom:0;height:44px;background:var(--ink);overflow:hidden}
+.belt::before{content:'';position:absolute;inset:auto 0 6px 0;height:4px;background:repeating-linear-gradient(90deg,var(--yel) 0 18px,transparent 18px 36px);animation:roll 1.2s linear infinite}
+@keyframes roll{to{background-position:36px 0}}
+.belt i{position:absolute;bottom:12px;width:26px;height:20px;border-radius:4px;background:var(--yel);animation:ride 9s linear infinite}
+@keyframes ride{from{left:-40px}to{left:100%}}
+.board{transition:transform .25s ease-out}
+.board>div{animation:pop .6s both}.board>div:nth-child(2){animation-delay:.12s}.board>div:nth-child(3){animation-delay:.24s}.board>div:nth-child(4){animation-delay:.36s}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}}
+.hero h1{animation:rise .8s both}.hero .sum{animation:rise .8s .15s both}.hero .cta{animation:rise .8s .3s both}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+.rot{transition:opacity .25s,transform .25s}.rot.out{opacity:0;transform:translateY(-8px)}
+.hero .g{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,64px);font-weight:800;letter-spacing:-.02em}
+.hero .tag{font-weight:600;color:var(--soft);margin:0 0 14px}
+.rot{display:inline-block;background:var(--yel);color:var(--yelink);padding:0 10px;border-radius:6px;min-width:6ch}
+.hero p.sum{font-size:18px;max-width:58ch;margin:18px 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:none}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.board{background:var(--bg);border:2px solid var(--ink);border-radius:16px;padding:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;box-shadow:8px 8px 0 var(--ink)}
+.board div{padding:16px;background:var(--plane2);border-radius:8px}
+.board .n{display:block;font-size:clamp(34px,5vw,48px);font-weight:800;line-height:1}
+.board .n.hl{background:var(--yel);color:var(--yelink);border-radius:6px;padding:2px 6px;display:inline-block}
+.board small{display:block;color:var(--soft);font-size:14px;margin-top:6px;line-height:1.35}
+.board .cap{grid-column:1/-1;background:none;padding:6px 2px 0;font-size:13px;color:var(--soft)}
+@media(max-width:860px){.hero .g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero"><div class="grid-bg" aria-hidden="true"></div><div class="wrap g">
+<div>
+<p class="tag">Operational Excellence Consultant · Industrial Engineer · TPM &amp; Lean</p>
+<h1>Niranjan Kumar Palani</h1>
+<p class="sum">I make plants run leaner by turning <span class="rot" id="rot">time studies</span> into results. 4+ years across steel, home textiles and apparel: TPM and JIPM, Quality Circles, Kaizen, work study, and the KPI dashboards teams use to track losses every day.</p>
+<div class="cta"><a class="btn pri" href="#work">See case studies</a><a class="btn" href="#lab">Try the line lab</a><button class="btn" id="copy1">Copy email</button></div>
+</div>
+<div class="board rv" aria-label="Headline results">
+<div><span class="n" data-to="2" data-suf="×">0</span><small>output per shift, same 8-person team (Trident, team project)</small></div>
+<div><span class="n" data-to="42" data-pre="−" data-suf="%">0</span><small>ageing WIP in Cut–Stitch–Pack</small></div>
+<div><span class="n hl" data-to="74" data-pre="₹" data-suf=" L">0</span><small>a year projected, pad-steam kaizen · CII Special Prize 2025</small></div>
+<div><span class="n" data-to="2" data-pre="₹" data-suf=" Cr">0</span><small>dead stock cut (6.25%) at a steel client</small></div>
+<p class="cap">Team results at Trident are marked as such; my role is on every case study.</p>
+</div>
+</div><div class="belt" aria-hidden="true"><i></i><i style="animation-delay:-3s"></i><i style="animation-delay:-6s"></i><i style="animation-delay:-1.5s;width:18px"></i><i style="animation-delay:-4.5s;width:34px"></i><i style="animation-delay:-7.5s"></i></div></header>
 
-<section class="band" id="work" style="padding-top:0"><div class="wrap">
-  <div class="sec-h"><h2>Case studies</h2><p>Each one is laid out like an A3 improvement sheet: the problem, what we did, what changed. My own role is stated on every card.</p></div>
-  <div id="cases"></div>
-  <div class="sec-h" style="margin-top:40px"><h3 style="font-size:clamp(22px,2.6vw,28px)">CII award kaizens, Bhopal 2025</h3><p>I was the project co-ordinator for both, and part of the Trident team that presented them at the CII meet. Plant teams ran the changes; I co-ordinated the work with my manager in Business Excellence and prepared the analysis, savings calculation and decks.</p></div>
-  <div class="kzs" id="support"></div>
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.rows{display:grid;gap:4px}
+.row{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr) 5.5rem;gap:14px;align-items:center;padding:8px 10px;border-radius:10px;background:none;border:0;text-align:left;width:100%}
+.row{transition:background .2s,transform .2s}.row:hover:not(:disabled){background:var(--plane2);transform:translateX(6px)}.row:hover .fill{filter:brightness(1.25)}
+.row{animation:slide .5s both}@keyframes slide{from{opacity:0;transform:translateX(-16px)}}
+.row .lab{font-weight:600;font-size:15px;line-height:1.3}.row .lab small{display:block;color:var(--soft);font-weight:400;font-size:13px}
+.track{position:relative;height:22px;background:var(--plane2);border-radius:5px;overflow:hidden}
+.fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--ink);border-radius:5px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.fill.dn{background:var(--red)}
+.ext{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,var(--ink) 0 3px,transparent 3px 7px);opacity:.55}
+.row .val{font-weight:800;font-size:18px;text-align:right;font-variant-numeric:tabular-nums}
+.key{display:flex;gap:18px;flex-wrap:wrap;color:var(--soft);font-size:14px;margin-top:14px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;background:var(--ink)}.key i.dn{background:var(--red)}
+@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr) 4.5rem}.row .track{grid-column:1/-1;grid-row:2}}
+</style>
+<section id="results"><div class="wrap">
+<h2>Every measured improvement, on one scale</h2>
+<p class="lead">Filter by what changed, sort the board, and click any bar to open the case study behind it.</p>
+<div class="ctl"><div class="chips" id="rf" role="group" aria-label="Filter results"></div>
+<div class="chips" role="group" aria-label="Sort"><button class="chip" id="srt" aria-pressed="false">Sort by size</button></div></div>
+<div class="rows" id="rows"></div>
+<div class="key"><span><i></i>Increase</span><span><i class="dn"></i>Reduction</span><span>Hatched end: top of a range</span><span>Trident and Zen figures are from my roles there; LFC figures are from my own client workstream, client name withheld.</span></div>
 </div></section>
 
-<section class="band" id="experience" style="background:var(--plane2)"><div class="wrap">
-  <div class="sec-h"><h2>Experience</h2><p>Aug 2022 to today, drawn to scale.</p></div>
-  <div class="timeline" id="tl"></div>
-  <div class="years" id="yrs"></div>
-  <div class="jobs" id="jobs"></div>
+<style>
+.cards{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.a3{border:2px solid var(--ink);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;background:var(--bg);transition:transform .25s,box-shadow .25s}
+.a3:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.a3.flash{box-shadow:0 0 0 5px var(--yel)}
+.a3 .org{color:var(--soft);font-size:14px;margin:0}
+.a3 .big{font-size:40px;font-weight:800;line-height:1}
+.a3 .sub{margin:0;color:var(--soft)}
+.a3 details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+.a3 details summary::before{content:"+";display:inline-grid;place-items:center;width:26px;height:26px;border:1.5px solid var(--ink);border-radius:50%}
+.a3 details[open] summary::before{content:"−"}
+.a3 h4{margin:12px 0 4px;font-size:13px;text-transform:none;color:var(--soft)}
+.a3 ul{margin:0;padding-left:18px}.a3 p{margin:0}
+.role{background:var(--plane2);border-radius:8px;padding:8px 10px;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags button{font-size:13px;border:1px solid var(--rule);background:var(--plane2);border-radius:999px;padding:4px 10px;min-height:32px}
+.ba{display:grid;gap:6px;margin:6px 0}
+.ba div{display:grid;grid-template-columns:3.6rem minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px}
+.ba i{display:block;height:14px;background:var(--ink);border-radius:3px;width:0;transition:width .8s}
+.ba i.before{background:var(--plane)}
+.empty{color:var(--soft);padding:20px 0}
+</style>
+<section id="work"><div class="wrap">
+<h2>Case studies</h2>
+<p class="lead">Each is set out like an A3 improvement sheet. Filter by company or by a method, then open a card for the problem, what we did and what changed.</p>
+<div class="chips" id="cf" role="group" aria-label="Filter case studies"></div>
+<p id="tagnote" class="lead" hidden></p>
+<div class="cards" id="cases"></div>
 </div></section>
 
-<section class="band" id="skills"><div class="wrap">
-  <div class="sec-h"><h2>Skills and methods</h2></div>
-  <div class="skills">
-    <div><h3>Improvement methods</h3><p>TPM (all pillars, JIPM), Lean, Kaizen, 5S, SMED, Value Stream Mapping, Six Sigma (DMAIC), Quality Circles (12-step, 7 QC tools)</p></div>
-    <div><h3>Industrial engineering</h3><p>Time and motion study, work measurement (SAM), method study, line balancing, takt time, capacity planning, operation bulletins</p></div>
-    <div><h3>Problem solving</h3><p>Why-Why, 4M, Pareto, FMEA, phenomenon–mechanism analysis, MTBF/MTTR, SABC breakdown analysis</p></div>
-    <div><h3>Data and tools</h3><p>Advanced Excel (Power Query, pivots), Google Sheets and Apps Script dashboards, Power BI, basic SQL, PowerPoint, Canva</p></div>
-  </div>
+<style>
+.kzs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-top:28px}
+.kz{border-radius:14px;padding:22px;background:var(--plane2);display:flex;flex-direction:column;gap:10px}
+.kz.hl{background:var(--yel);color:var(--yelink)}.kz.hl .meta{color:#3a3a35}.kz.hl .ba i{background:#111}.kz.hl .ba i.before{background:#c9bb00}
+.kz .award{font-weight:800}.kz .meta{color:var(--soft);margin:0;font-size:14px}.kz p{margin:0}
+.seg{display:inline-flex;border:1.5px solid currentColor;border-radius:999px;overflow:hidden;align-self:flex-start}
+.seg button{background:none;border:0;padding:8px 16px;min-height:40px;font-weight:700}
+.seg button[aria-pressed=true]{background:currentColor}.seg button[aria-pressed=true] span{color:var(--bg)}.kz.hl .seg button[aria-pressed=true] span{color:var(--yel)}
+.kz .bv{font-size:36px;font-weight:800;line-height:1}
+</style>
+<section id="kaizen" style="border-top:0;padding-top:0"><div class="wrap">
+<h2>CII award kaizens, Bhopal 2025</h2>
+<p class="lead">I was project co-ordinator for both, and part of the Trident team that presented them. Plant teams ran the changes; I co-ordinated the work with my Business Excellence manager and prepared the analysis, savings calculations and decks. Flip each one between before and after.</p>
+<div class="kzs" id="kz"></div>
 </div></section>
 
-<section class="band contact" id="contact"><div class="wrap">
-  <h2>Let's talk about your plant's losses</h2>
-  <p style="margin-top:12px;opacity:.8;max-width:60ch">I'm open to Operational Excellence, Business Excellence and Industrial Engineering roles.</p>
-  <div class="btns"><a class="btn solid" href="mailto:niranjankumarpalani@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/niranjan-kumar-palani">LinkedIn</a></div>
-  <dl><dt>Email</dt><dd>niranjankumarpalani@gmail.com</dd><dt>Phone</dt><dd>+91 90303 55417</dd><dt>LinkedIn</dt><dd>linkedin.com/in/niranjan-kumar-palani</dd><dt>Notice period</dt><dd>30 days</dd><dt>Location</dt><dd>Chittoor, Andhra Pradesh · open to relocation</dd></dl>
+<style>
+#lab{background:var(--plane2)}
+.labg{display:grid;grid-template-columns:minmax(0,22rem) minmax(0,1fr);gap:28px;align-items:start}
+.inp{display:grid;gap:14px;background:var(--bg);border-radius:14px;padding:18px;border:1.5px solid var(--rule)}
+.inp label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.inp input[type=number]{font:inherit;font-size:16px;padding:10px;border:1.5px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.st{display:grid;grid-template-columns:4.5rem minmax(0,1fr) 3.4rem;gap:10px;align-items:center;font-size:15px}
+.st input{width:100%;accent-color:var(--ink);min-height:30px}
+.st output{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.chart{position:relative;background:var(--bg);border-radius:14px;padding:22px 18px 14px;border:1.5px solid var(--rule)}
+.cols{display:flex;align-items:flex-end;gap:10px;height:260px;position:relative}
+.cols>div:not(.takt){flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px}
+.cols i{display:block;width:100%;background:var(--ink);border-radius:6px 6px 0 0;transition:height .45s,background .3s;min-height:4px}
+.cols i.bn{background:var(--red)}
+.cols span{font-size:13px;color:var(--soft)}
+.takt{position:absolute;left:0;right:0;border-top:2.5px dashed var(--yel);transition:bottom .45s}
+.takt b{position:absolute;right:0;top:-26px;background:var(--yel);color:var(--yelink);font-size:13px;padding:2px 8px;border-radius:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:8px;margin-top:16px}
+.kpis div{background:var(--plane2);border-radius:10px;padding:12px}
+.kpis b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}.kpis small{color:var(--soft);font-size:13px}
+.verdict{margin:14px 0 0;font-weight:600}
+.flow{position:relative;height:38px;margin-top:14px;border-radius:8px;background:var(--plane2);overflow:hidden}.flow::after{content:'';position:absolute;left:0;right:0;bottom:6px;height:3px;background:repeating-linear-gradient(90deg,var(--rule) 0 10px,transparent 10px 20px)}
+.flow b{position:absolute;bottom:10px;left:-24px;width:18px;height:16px;border-radius:3px;background:var(--ink)}
+.flowl{font-size:13px;color:var(--soft);margin-top:4px}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+@media(max-width:860px){.labg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="lab"><div class="wrap">
+<h2>Line-balancing lab</h2>
+<p class="lead">The kind of work-study problem I solve on the shop floor. Set the demand and the cycle time of each station: the bottleneck turns red, and the line's efficiency and output update as you go. Then press Rebalance to share the work evenly.</p>
+<div class="labg">
+<div class="inp">
+<label>Available time per shift (minutes)<input id="avail" type="number" min="60" max="720" value="450"></label>
+<label>Demand per shift (pieces)<input id="dem" type="number" min="1" max="5000" value="400"></label>
+<div id="sts"></div>
+<div class="cta"><button class="btn pri" id="bal">Rebalance</button><button class="btn" id="rst">Reset</button></div>
+</div>
+<div class="chart">
+<div class="cols" id="cols"><div class="takt" id="takt"><b id="taktl"></b></div></div>
+<div class="kpis">
+<div><b id="k1"></b><small>takt time (s)</small></div>
+<div><b id="k2"></b><small>cycle time, bottleneck (s)</small></div>
+<div><b id="k3"></b><small>line balance efficiency</small></div>
+<div><b id="k4"></b><small>output per shift</small></div>
+</div>
+<div class="flow" id="flow" aria-hidden="true"></div><p class="flowl" id="flowl"></p><p class="verdict" id="verdict"></p>
+<p class="note">Illustrative example with sample station times, not client data.</p>
+</div>
+</div>
 </div></section>
-<footer>© Niranjan Kumar Palani · Operational Excellence Consultant | Industrial Engineer | TPM &amp; Lean · Chittoor</footer>
+
+<style>
+.tl{display:flex;height:56px;border-radius:12px;overflow:hidden;background:var(--plane2);margin:8px 0 6px}
+.tl button{border:0;background:var(--plane);font-weight:700;font-size:14px;padding:0 8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-right:2px solid var(--bg)}
+.tl button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tl{transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}.tl.in{transform:none}
+.job{animation:rise .45s both}
+.tl span{background:repeating-linear-gradient(90deg,transparent 0 4px,var(--rule) 4px 5px)}
+.yrs{display:flex;justify-content:space-between;color:var(--soft);font-size:13px}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;margin-top:22px;border:2px solid var(--ink);border-radius:14px;padding:22px;align-items:start}
+.job h3{font-size:26px}.job .meta{color:var(--soft);margin:6px 0 0}
+.job ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.nav2{display:flex;gap:8px;margin-top:12px}
+@media(max-width:720px){.job{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="experience"><div class="wrap">
+<h2>Experience</h2>
+<p class="lead">Aug 2022 to today, drawn to scale. Click a block, or use the arrow buttons, to step through each role.</p>
+<div class="tl" id="tl" role="group" aria-label="Career timeline"></div>
+<div class="yrs"><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+<div class="job" id="job" aria-live="polite"></div>
+<div class="nav2"><button class="chip" id="jp" aria-label="Previous role">← Previous</button><button class="chip" id="jn" aria-label="Next role">Next →</button></div>
+</div></section>
+
+<style>
+.sk{display:flex;flex-wrap:wrap;gap:8px}
+.sk button{border:1.5px solid var(--rule);background:var(--bg);border-radius:10px;padding:10px 14px;min-height:44px;font-weight:600;font-size:15px;transition:background .2s,border-color .2s}
+.sk button.lnk{border-color:var(--ink)}
+.sk button.lnk::after{content:" →";color:var(--soft)}
+.sk button:hover{background:var(--plane2)}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:32px}
+.edu div{background:var(--plane2);border-radius:12px;padding:16px}.edu b{display:block}.edu small{color:var(--soft)}
+</style>
+<section id="skills"><div class="wrap">
+<h2>Skills and methods</h2>
+<p class="lead">Filter by area. Skills with an arrow link to the case studies where I used them.</p>
+<div class="chips" id="kf" role="group" aria-label="Filter skills"></div>
+<div class="sk" id="sk"></div>
+<div class="edu">
+<div><b>B.Tech, Mechanical Engineering</b><small>SITAMS, Chittoor · 2018–2023</small></div>
+<div><b>Languages</b><small>English, Telugu, Hindi, Tamil (spoken), Kannada (basic)</small></div>
+<div><b>Recognition</b><small>CII meet, Bhopal 2025: Special Prize (pad-steam kaizen) and participation prize (doff-trolley kaizen), Trident team</small></div>
+</div>
+</div></section>
+
+<style>
+#contact{background:var(--ink);color:var(--bg);border:0}
+#contact h2{font-size:clamp(32px,5vw,52px)}#contact .lead{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+#contact .btn{border-color:var(--bg);color:var(--bg)}#contact .btn.pri{background:var(--yel);color:var(--yelink);border-color:var(--yel)}
+.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:28px}
+.ct div{border:1px solid color-mix(in srgb,var(--bg) 30%,var(--ink));border-radius:12px;padding:16px}
+.ct small{display:block;opacity:.7}.ct b{overflow-wrap:anywhere}.ct a{color:inherit}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--yel);color:var(--yelink);font-weight:700;padding:12px 18px;border-radius:10px;transition:transform .3s;z-index:40}
+#toast.on{transform:translate(-50%,0)}
+footer{padding:22px 0;color:var(--soft);font-size:14px}
+</style>
+<section id="contact"><div class="wrap">
+<h2>Let's talk about your plant's losses</h2>
+<p class="lead">I'm open to Operational Excellence, Business Excellence and Industrial Engineering roles.</p>
+<div class="cta"><button class="btn pri" id="copy2">Copy email</button><a class="btn" href="https://www.linkedin.com/in/niranjan-kumar-palani">LinkedIn</a></div>
+<div class="ct">
+<div><small>Email</small><b>niranjankumarpalani@gmail.com</b></div>
+<div><small>Phone</small><b>+91 90303 55417</b></div>
+<div><small>LinkedIn</small><b><a href="https://www.linkedin.com/in/niranjan-kumar-palani">linkedin.com/in/niranjan-kumar-palani</a></b></div>
+</div>
+</div></section>
+<footer><div class="wrap">© Niranjan Kumar Palani · Operational Excellence Consultant | Industrial Engineer | TPM &amp; Lean · Chittoor</div></footer>
+<div id="toast" role="status"></div>
 
 <script>
 {
-const results=[
- {l:"Output per shift, 8-person team",s:"Trident CSP · 1,200 → 2,400 sets",lo:100,dir:"+"},
- {l:"Productivity per person, bath programme",s:"Trident CSP · one person freed",lo:42,dir:"+"},
- {l:"Ageing WIP",s:"Trident CSP · 105 → 61, Jun 2025 – Jan 2026",lo:(105-60.8)/105*100,dir:"−"},
- {l:"Productivity per person, Lux Wash",s:"Trident CSP · 2,375 → 3,166 pcs",lo:(3166-2375)/2375*100,dir:"+"},
- {l:"Total WIP",s:"Trident CSP · 290 → 199, Jun 2025 – Jan 2026",lo:(290-198.6)/290*100,dir:"−"},
- {l:"Trolley defects, Cut–Stitch–Pack",s:"Trident · 0.86% → 0.52%",lo:(0.86-0.52)/0.86*100,dir:"−"},
- {l:"Manpower utilisation, carton packing",s:"Trident",lo:25,dir:"+"},
- {l:"Loom breakages",s:"Trident",lo:22,dir:"−"},
- {l:"Line productivity",s:"Zen International",lo:12,hi:15,dir:"+"},
- {l:"OEE",s:"Trident · TPM and Model Machine",lo:10,hi:12,dir:"+"},
- {l:"Equipment reliability",s:"Trident · MTBF/MTTR",lo:13,dir:"+"},
- {l:"Workforce efficiency",s:"Zen · same headcount",lo:10,dir:"+"},
- {l:"Loom efficiency",s:"Trident",lo:9,dir:"+"},
- {l:"Material wastage",s:"Zen International",lo:8,hi:10,dir:"−"},
- {l:"Dead stock",s:"LFC steel client · ₹2 Cr reduced",lo:6.25,dir:"−"},
- {l:"Furnace cycle time",s:"LFC steel client · potential",lo:5.5,dir:"−"},
- {l:"Furnace output (MPM)",s:"LFC steel client · potential",lo:5.1,dir:"+"}
-];
-const max=100,fmt=v=>(v>=20?Math.round(v):Math.round(v*100)/100).toString().replace(/\.0$/,"");
-document.getElementById("rows").innerHTML=results.map(r=>{
-  const w=r.lo/max*100,e=r.hi?(r.hi-r.lo)/max*100:0;
-  const v=r.dir+fmt(r.lo)+(r.hi?"–"+fmt(r.hi):"")+"%";
-  return `<div class="row"><div class="lab">${r.l}<small>${r.s}</small></div><div class="track" role="img" aria-label="${r.l}: ${v}"><span class="fill" style="width:${w}%"></span>${e?`<span class="ext" style="left:${w}%;width:${e}%"></span>`:""}</div><div class="val">${v}</div></div>`;
-}).join("");
-document.getElementById("ticks").innerHTML=[0,25,50,75,100].map(t=>`<span>${t}%</span>`).join("");
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
+/* theme */
+const root=document.documentElement,saved=store.get('nkp-theme');
+if(saved)root.dataset.theme=saved;
+$('#theme').addEventListener('click',()=>{const cur=root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const nx=cur==='dark'?'light':'dark';root.dataset.theme=nx;store.set('nkp-theme',nx)});
+
+/* rotating word */
+const words=['time studies','loss trees','kaizens','Quality Circles','dashboards','TPM audits'];let wi=0;
+if(!RM)setInterval(()=>{const r=$('#rot');r.classList.add('out');setTimeout(()=>{wi=(wi+1)%words.length;r.textContent=words[wi];r.classList.remove('out')},250)},2200);
+const bd=$('.board');if(!RM&&matchMedia('(hover:hover)').matches){bd.addEventListener('mousemove',e=>{const r=bd.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;bd.style.transform=`perspective(900px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`});bd.addEventListener('mouseleave',()=>bd.style.transform='')}
+
+/* toast + copy */
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)};
+const copy=async()=>{try{await navigator.clipboard.writeText('niranjankumarpalani@gmail.com');toast('Email copied')}catch(e){toast('niranjankumarpalani@gmail.com')}};
+$('#copy1').addEventListener('click',copy);$('#copy2').addEventListener('click',copy);
+
+/* data */
+const results=[
+ {l:"Output per shift, 8-person team",s:"Trident CSP · 1,200 → 2,400 sets",lo:100,d:"+",c:"Productivity",k:"csp"},
+ {l:"Productivity per person, bath programme",s:"Trident CSP · one person freed",lo:42,d:"+",c:"Productivity",k:"csp"},
+ {l:"Ageing WIP",s:"Trident CSP · 105 → 61",lo:41.9,d:"−",c:"Flow",k:"csp"},
+ {l:"Productivity per person, Lux Wash",s:"Trident CSP · 2,375 → 3,166 pcs",lo:33.3,d:"+",c:"Productivity",k:"csp"},
+ {l:"Total WIP",s:"Trident CSP · 290 → 199",lo:31.5,d:"−",c:"Flow",k:"csp"},
+ {l:"Water per kg of fabric",s:"Trident pad steam · 14 → 10 L/kg",lo:28.6,d:"−",c:"Cost & resources",k:"pad"},
+ {l:"Trolley defects",s:"Trident CSP · 0.86% → 0.52%",lo:39.5,d:"−",c:"Quality",k:"trolley"},
+ {l:"Manpower utilisation, carton packing",s:"Trident",lo:25,d:"+",c:"Productivity",k:"carton"},
+ {l:"Loom breakages",s:"Trident loom shed",lo:22,d:"−",c:"Reliability",k:"loom"},
+ {l:"Line productivity",s:"Zen International",lo:12,hi:15,d:"+",c:"Productivity",k:"zen"},
+ {l:"OEE",s:"Trident · TPM and Model Machine",lo:10,hi:12,d:"+",c:"Reliability",k:null},
+ {l:"Equipment reliability",s:"Trident · MTBF/MTTR",lo:13,d:"+",c:"Reliability",k:null},
+ {l:"Workforce efficiency",s:"Zen · same headcount",lo:10,d:"+",c:"Productivity",k:"zen"},
+ {l:"Loom efficiency",s:"Trident loom shed",lo:9,d:"+",c:"Reliability",k:"loom"},
+ {l:"Material wastage",s:"Zen International",lo:8,hi:10,d:"−",c:"Cost & resources",k:"zen"},
+ {l:"Dead stock",s:"LFC steel client · ₹2 Cr",lo:6.25,d:"−",c:"Cost & resources",k:"stock"},
+ {l:"Furnace cycle time",s:"LFC steel client · potential",lo:5.5,d:"−",c:"Flow",k:"furnace"},
+ {l:"Furnace output (MPM)",s:"LFC steel client · potential",lo:5.1,d:"+",c:"Productivity",k:"furnace"}
+];
 const cases=[
- {t:"Doubling output in Cut–Stitch–Pack",org:"Trident Group · Jun 2025 – Jan 2026",team:true,
-  role:"Worked on the time studies, capacity analysis and layout redesign with the CSP team.",
-  ctx:"Gap analysis showed low productivity per person caused 26% of the section's production loss. Manpower was deployed unevenly across programmes.",
-  how:["Time studies for every article and operation; manpower deployed by SAM","Layout redesigned for each programme from time-study and motion analysis","Hourly output tracking and shift-wise reviews; method and ergonomic study for checkers below 80% efficiency"],
-  ba:[1200,2400," sets a shift",""],sub:"with the same 8 people. Bath programme PPP up 42% (one person freed); Lux Wash PPP 2,375 → 3,166 (+33%).",
-  extra:"I also co-ordinated the section's WIP-reduction project: total WIP fell from 290 to 199 (−32%) and ageing WIP from 105 to 61 (−42%), Jun 2025 – Jan 2026.",
-  tags:["Time study","SAM","Layout","Line balancing"]},
- {t:"Trolley defect reduction in Cut–Stitch–Pack",org:"Trident Group · Aug 2025",team:true,
+ {id:"csp",t:"Doubling output in Cut–Stitch–Pack",o:"Trident",org:"Trident Group · Jun 2025 – Jan 2026 · team project",
+  role:"Worked on the time studies, capacity analysis and layout redesign with the CSP team; co-ordinated the WIP-reduction project.",
+  ctx:"Gap analysis showed low productivity per person caused 26% of the section's production loss, with manpower deployed unevenly across programmes.",
+  how:["Time studies for every article and operation; manpower deployed by SAM","Layout redesigned for each programme from time and motion analysis","Hourly output tracking and shift reviews; method and ergonomic study for checkers below 80% efficiency"],
+  ba:[1200,2400," sets"],big:"2×",sub:"output per shift with the same 8 people. Bath PPP +42%, Lux Wash PPP +33%. Total WIP −32% (290 → 199), ageing WIP −42% (105 → 61).",
+  tags:["Time study","Line balancing","Layout","WIP"]},
+ {id:"trolley",t:"Trolley defect reduction",o:"Trident",org:"Trident Group · Aug 2025 · team project",
   role:"Facilitated the Quality Circle team (12-step method, 7 QC tools).",
   ctx:"Trolley failures traced to inconsistent stitching patterns and thread strength.",
   how:["FMEA on trolley failure modes","Standard stitching templates","Inspection checkpoints and poka-yoke checks"],
-  ba:[0.86,0.52,"%","% defects"],sub:"defect rate, with smoother production flow",tags:["Quality Circle","FMEA","Poka-yoke"]},
- {t:"Breakage reduction in the loom shed",org:"Trident Group · Jul 2025",team:true,
+  ba:[0.86,0.52,"%"],big:"0.52%",sub:"defect rate, down from 0.86%, with smoother flow",tags:["Quality Circles","FMEA","Poka-yoke"]},
+ {id:"loom",t:"Breakage reduction in the loom shed",o:"Trident",org:"Trident Group · Jul 2025 · team project",
   role:"Project co-ordinator, working with the loom-shed team on the analysis and standards.",
   ctx:"Frequent cheera, crack and groundpile breakages were stopping looms and costing efficiency.",
-  how:["Pareto and 5-Why on loom stoppage reports","Standard beam-tension and air-pressure settings for each fabric category","Operator skill matrix and visual SOPs"],
+  how:["Pareto and 5-Why on loom stoppage reports","Standard beam-tension and air-pressure settings for each fabric","Operator skill matrix and visual SOPs"],
   big:"−22%",sub:"breakages, and loom efficiency up 9%",tags:["RCA","TPM","Standard work"]},
- {t:"Manpower utilisation in carton packing",org:"Trident Group · Sep 2025",team:true,
+ {id:"carton",t:"Manpower utilisation in carton packing",o:"Trident",org:"Trident Group · Sep 2025 · team project",
   role:"Conducted the method and time studies and the rebalanced task plan.",
   ctx:"Uneven workloads, long walking distances and idle time in carton packing.",
   how:["Method and time study of each task","Tasks rebalanced, with multi-skill rotation","Workstation layout redesigned for reach zones and shorter walks"],
-  big:"+25%",sub:"manpower utilisation, with less idle time per shift",tags:["Work study","Line balancing","Layout"]},
- {t:"Furnace charge-recipe optimisation",org:"LFC · steel TMT and wire-rod client · 2026",team:false,
-  role:"Own the furnace and raw-material yard workstream (4 induction furnaces, 2 plants).",
+  big:"+25%",sub:"manpower utilisation, with less idle time per shift",tags:["Time study","Line balancing","Layout"]},
+ {id:"furnace",t:"Furnace charge-recipe optimisation",o:"LFC",org:"LFC · steel TMT and wire-rod client · 2026",
+  role:"Own the furnace and raw-material yard workstream: 4 induction furnaces across 2 plants.",
   ctx:"Furnace output (MPM), power per tonne (PTU) and cycle time had clear room to improve.",
   how:["Loss analysis on MPM, PTU, load factor and burning loss","Charge-mix study of scrap, sponge and pellets","Weekly performance reviews with engagement leadership"],
-  big:"+5.1%",sub:"MPM improvement potential, and 5.5% shorter furnace cycle time",tags:["TPM / JIPM","Loss analysis","Steel"]},
- {t:"Dead stock and furnace loss reduction",org:"LFC · steel TMT and wire-rod client · 2026",team:false,
+  big:"+5.1%",sub:"MPM improvement potential, and 5.5% shorter furnace cycle time",tags:["TPM / JIPM","Loss analysis","Dashboards"]},
+ {id:"stock",t:"Dead stock and furnace loss reduction",o:"LFC",org:"LFC · steel TMT and wire-rod client · 2026",
   role:"Set up inventory norms and ran RCAs for the furnace and raw-material yard.",
   ctx:"Raw-material stock needed reorder norms, and furnace losses came from breakdowns, off-heats and burning loss.",
-  how:["Minimum-stock and reorder levels for critical raw materials","Weekly scrap-segregation audits to control phosphorus and sulphur","RCAs (Why-Why, 4M), plus a refractory vendor change backed by lining-life analysis"],
-  big:"−₹2 Cr",sub:"dead stock (6.25%). Raw-material downtime down 90% month on month, and OPE about 3 points above October; a plant-wide KPI dashboard tracks them daily",tags:["Inventory","RCA","Dashboards"]},
- {t:"Productivity through work study",org:"Zen International · 2024–25",team:false,
+  how:["Minimum-stock and reorder levels for critical raw materials","Weekly scrap-segregation audits to control phosphorus and sulphur","Why-Why and 4M RCAs, plus a refractory vendor change backed by lining-life analysis"],
+  big:"₹2 Cr",sub:"dead stock cut (6.25%); a plant-wide KPI dashboard tracks losses daily",tags:["Inventory","RCA","Dashboards"]},
+ {id:"zen",t:"Productivity through work study",o:"Zen",org:"Zen International · 2024–25",
   role:"Industrial Engineer for the line.",
   ctx:"Capacity gaps and uneven manpower allocation across lines.",
   how:["Work studies and capacity-gap analysis","Manpower allocation and line balancing at the same headcount","Consumption-optimisation projects"],
-  big:"+12–15%",sub:"line productivity; 10% better workforce efficiency and 8–10% less wastage",tags:["Work study","Capacity planning"]}
+  big:"+12–15%",sub:"line productivity; 10% better workforce efficiency and 8–10% less wastage",tags:["Time study","Line balancing","Capacity planning"]}
 ];
-const support=[
- {t:"Water and steam saving on the pad-steam dyeing machine",org:"Trident process house · 2025",award:"Special Prize · CII meet, Bhopal 2025",hl:true,
+const kz=[
+ {t:"Water and steam saving on the pad-steam dyeing machine",org:"Trident process house · 2025",award:"Special Prize · CII meet, Bhopal 2025",hl:true,id:"pad",
   ctx:"Chamber M-16 took 5 L/kg of chilled water to hold its temperature, so the machine used 14 L of water per kg of fabric.",
-  how:"Closed the M-16 supply and fed it by counter-flow from M-17, with chilled water moved to M-17 at 3 L/kg; flow meters, SOP update, operator training and daily checks to hold the gain.",
-  ba:[14,10," L/kg",""],res:"water per kg of fabric (2 L chilled + 2 L normal saved); steam down 0.11 kg/kg. Projected saving ₹74 lakh a year and about 3 t CO₂."},
- {t:"Potentiometer failures on loom-shed doff trolleys",org:"Trident weaving · May 2025",award:"Participation prize · CII meet, Bhopal 2025",
+  fix:"Closed the M-16 supply and fed it by counter-flow from M-17, with chilled water moved to M-17 at 3 L/kg; flow meters, SOP update, operator training and daily checks to hold the gain.",
+  b:[14,10],u:" L/kg",res:"Steam down 0.11 kg/kg. Projected saving ₹74 lakh a year and about 3 t CO₂."},
+ {t:"Potentiometer failures on loom-shed doff trolleys",org:"Trident weaving · May 2025",award:"Participation prize · CII meet, Bhopal 2025",id:"doff",
   ctx:"A rigid plate passed handle and floor jerks straight to the trolley's potentiometer, which failed every 10–15 days (8 replacements a year at ₹20,000 each).",
-  how:"5-Why and 4M analysis; replaced the rigid plate with a flexible, spring-type mounting plate; SOP, electrician training, and marking and locking of the potentiometer.",
-  ba:[8,0," a year"," failures"],res:"potentiometer failures, none in the first month after the change. Projected saving ₹2.7 lakh a year in spares and labour."}
+  fix:"5-Why and 4M analysis; replaced the rigid plate with a flexible spring-type mounting plate; SOP, electrician training, and marking and locking of the potentiometer.",
+  b:[8,0],u:" failures a year",res:"None in the first month after the change. Projected saving ₹2.7 lakh a year in spares and labour."}
 ];
-const baHTML=b=>{const m=Math.max(b[0],b[1]),u=b[2],f=v=>v.toLocaleString("en-IN");return `<div class="ba"><div><span>Before</span><i class="before" style="width:${b[0]/m*100}%"></i><span>${f(b[0])}${u}</span></div><div><span>After</span><i style="width:${Math.max(b[1]/m*100,0.5)}%"></i><span>${f(b[1])}${u}</span></div></div>`};
-document.getElementById("cases").innerHTML=cases.map(c=>`<article class="a3">
- <header><h3>${c.t}</h3><p>${c.org}${c.team?" · team project":""}</p></header>
- <p class="role"><b>My role:</b> ${c.role}</p>
- <div class="cols">
-  <div><h4>Problem</h4><p>${c.ctx}</p></div>
-  <div><h4>What we did</h4><ul>${c.how.map(h=>`<li>${h}</li>`).join("")}</ul></div>
-  <div class="res"><h4 style="margin:0">Result</h4>${c.ba?baHTML(c.ba):`<span class="big${c.hl?" hl":""}">${c.big}</span>`}<p>${c.sub}</p></div>
- </div>${c.extra?`<p class="extra">${c.extra}</p>`:""}
- <div class="tags">${c.tags.map(t=>`<span>${t}</span>`).join("")}</div>
-</article>`).join("");
-
-document.getElementById("support").innerHTML=support.map(k=>`<article class="kz"><span class="award${k.hl?" hl":""}">${k.award}</span><h3>${k.t}</h3><p class="meta">${k.org}</p><p><b>Problem.</b> ${k.ctx}</p><p><b>Fix.</b> ${k.how}</p>${baHTML(k.ba)}<p>${k.res}</p></article>`).join("");
-const start=new Date(2022,7,1),end=new Date(2026,11,1),span=end-start;
 const jobs=[
- {n:"Shahi Exports",r:"Executive – Industrial Engineer",p:"Aug 2022 – Nov 2023 · Kuppam",s:new Date(2022,7,1),e:new Date(2023,11,1),
-  b:["SAM through time and motion studies","Sewing lines balanced to takt time","Tailor efficiency up 10%"]},
- {n:"Zen International",r:"Executive – Industrial Engineer",p:"Jan 2024 – Mar 2025 · Sri City",s:new Date(2024,0,1),e:new Date(2025,3,1),
-  b:["Line productivity up 12–15%","Workforce efficiency up 10%","Material wastage down 8–10%"]},
- {n:"Trident Group",r:"Functional Lead – Business Excellence",p:"Apr 2025 – Jun 2026 · Budhni",s:new Date(2025,3,1),e:new Date(2026,6,1),
-  b:["CSP output per shift doubled with the same team","PPP up 42% (bath) and 33% (Lux Wash)","Part of the team that won at CII Bhopal 2025"]},
- {n:"Levers for Change",r:"Associate Consultant – Operational Excellence",p:"Jul 2026 – present · Indore",s:new Date(2026,6,1),e:end,
-  b:["Furnace and raw-material yard workstream","JIPM pillars: JH, PM, QM, SHE, KK","Plant-wide KPI dashboards"]}
+ {n:"Shahi Exports",r:"Executive – Industrial Engineer",p:"Aug 2022 – Nov 2023 · Kuppam",s:[2022,7],e:[2023,11],b:["Standard Allowed Minutes set through time and motion studies","Sewing lines balanced to takt time to remove bottlenecks and idle time","Tailor efficiency up 10% through weekly time-study reports","Operation bulletins using ECRS; thread-consumption optimisation"]},
+ {n:"Zen International",r:"Executive – Industrial Engineer",p:"Jan 2024 – Mar 2025 · Sri City",s:[2024,0],e:[2025,3],b:["Line productivity up 12–15% through work study and capacity-gap analysis","Workforce efficiency up 10% at the same headcount","Material wastage down 8–10%","Operators trained for multi-skill, multi-machine work"]},
+ {n:"Trident Group",r:"Functional Lead – Business Excellence",p:"Apr 2025 – Jun 2026 · Budhni",s:[2025,3],e:[2026,6],b:["CSP output per shift doubled with the same team (team project)","TPM and Model Machine programmes held a 10–12% OEE gain","Quality Circle facilitation: 15–20% process-efficiency gains","Project co-ordinator for the CII Bhopal 2025 kaizens: Special Prize and participation prize"]},
+ {n:"Levers for Change",r:"Associate Consultant – Operational Excellence",p:"Jul 2026 – present · Indore",s:[2026,6],e:[2026,11],b:["Own the furnace and raw-material yard workstream for a steel TMT and wire-rod client","₹2 Cr dead stock cut (6.25%); 5.1% MPM improvement potential found","JIPM pillar support: JH, PM, QM, SHE, KK","Plant-wide KPI dashboards in Google Sheets and Apps Script"]}
 ];
-let prev=start;
-document.getElementById("tl").innerHTML=jobs.map(j=>{
-  const gap=(j.s-prev)/span*100,w=(j.e-j.s)/span*100;prev=j.e;
-  return (gap>0.5?`<span style="width:${gap}%" aria-hidden="true"></span>`:"")+`<div style="width:${w}%" title="${j.n}">${j.n}</div>`;
-}).join("");
-document.getElementById("yrs").innerHTML=[2022,2023,2024,2025,2026].map(y=>`<span>${y}</span>`).join("");
-document.getElementById("jobs").innerHTML=jobs.map(j=>`<article><h3>${j.n}</h3><p class="meta">${j.r}<br>${j.p}</p><ul>${j.b.map(x=>`<li>${x}</li>`).join("")}</ul></article>`).join("");
+const skills=[
+ ["Improvement methods",["TPM / JIPM","Lean","Kaizen","5S","SMED","Value Stream Mapping","Six Sigma (DMAIC)","Quality Circles","Standard work","Poka-yoke"]],
+ ["Industrial engineering",["Time study","Work measurement (SAM)","Method study","Line balancing","Takt time","Capacity planning","Layout","Operation bulletins","WIP"]],
+ ["Problem solving",["RCA","Why-Why","4M","Pareto","FMEA","Phenomenon–mechanism","MTBF / MTTR","SABC breakdown analysis","Loss analysis","Inventory"]],
+ ["Data and tools",["Dashboards","Advanced Excel","Power Query","Google Apps Script","Power BI","SQL (basic)","PowerPoint"]]
+];
+
+/* reveal + counters */
+const count=el=>{const to=+el.dataset.to,pre=el.dataset.pre||'',suf=el.dataset.suf||'';if(RM){el.textContent=pre+to+suf;return}let t0=null;const step=t=>{t0??=t;const p=Math.min((t-t0)/1100,1);el.textContent=pre+Math.round(to*(1-(1-p)**3))+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');el.querySelectorAll('[data-to]').forEach(count);el.querySelectorAll('[data-w]').forEach(x=>x.style.width=x.dataset.w);io.unobserve(el)}),{threshold:.25});
+
+/* results board */
+const cats=['All',...new Set(results.map(r=>r.c))];let rc=store.get('nkp-rc')||'All',sorted=false;
+if(!cats.includes(rc))rc='All';
+const fmt=v=>(v>=20?Math.round(v):Math.round(v*10)/10).toString();
+const drawRows=()=>{let rs=results.filter(r=>rc==='All'||r.c===rc);if(sorted)rs=[...rs].sort((a,b)=>(b.hi||b.lo)-(a.hi||a.lo));
+ $('#rows').innerHTML=rs.map(r=>{const w=r.lo,e=r.hi?r.hi-r.lo:0,v=r.d+fmt(r.lo)+(r.hi?'–'+fmt(r.hi):'')+'%';
+  return `<button class="row" ${r.k?`data-k="${r.k}"`:'disabled'} aria-label="${r.l}: ${v}${r.k?', open case study':''}"><span class="lab">${r.l}<small>${r.s}</small></span><span class="track"><span class="fill${r.d==='−'?' dn':''}" data-w="${w}%"></span>${e?`<span class="ext" style="left:${w}%;width:${e}%"></span>`:''}</span><span class="val">${v}</span></button>`}).join('');
+ requestAnimationFrame(()=>$$('#rows .fill').forEach(f=>f.style.width=f.dataset.w));
+};
+$('#rf').innerHTML=cats.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c===rc}">${c}</button>`).join('');
+$('#rf').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;rc=b.dataset.c;store.set('nkp-rc',rc);$$('#rf .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));drawRows()});
+$('#srt').addEventListener('click',e=>{sorted=!sorted;e.currentTarget.setAttribute('aria-pressed',sorted);drawRows()});
+$('#rows').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)openCase(b.dataset.k)});
+const rio=new IntersectionObserver(es=>{if(es[0].isIntersecting){drawRows();rio.disconnect()}},{threshold:.1});rio.observe($('#rows'));
+
+/* case studies */
+let co='All',tagF=null;
+const baH=b=>{const m=Math.max(b[0],b[1]),f=v=>v.toLocaleString('en-IN');return `<div class="ba"><div><span>Before</span><i class="before" data-w="${b[0]/m*100}%"></i><span>${f(b[0])}${b[2]}</span></div><div><span>After</span><i data-w="${Math.max(b[1]/m*100,1)}%"></i><span>${f(b[1])}${b[2]}</span></div></div>`};
+const drawCases=()=>{const cs=cases.filter(c=>(co==='All'||c.o===co)&&(!tagF||c.tags.includes(tagF)));
+ $('#tagnote').hidden=!tagF;if(tagF)$('#tagnote').innerHTML=`Showing case studies that use <b>${tagF}</b>. <button class="chip" id="clr">Clear</button>`;
+ $('#cases').innerHTML=cs.length?cs.map(c=>`<article class="a3" id="c-${c.id}"><h3>${c.t}</h3><p class="org">${c.org}</p><span class="big">${c.big}</span><p class="sub">${c.sub}</p>
+ <details><summary>Open the A3</summary><p class="role"><b>My role:</b> ${c.role}</p><h4>Problem</h4><p>${c.ctx}</p><h4>What we did</h4><ul>${c.how.map(h=>`<li>${h}</li>`).join('')}</ul>${c.ba?`<h4>Before and after</h4>${baH(c.ba)}`:''}</details>
+ <div class="tags">${c.tags.map(t=>`<button data-t="${t}">${t}</button>`).join('')}</div></article>`).join(''):'<p class="empty">No case study matches this filter.</p>';
+ if(tagF)$('#clr').addEventListener('click',()=>{tagF=null;drawCases()});
+};
+$('#cf').innerHTML=['All','Trident','LFC','Zen'].map(c=>`<button class="chip" data-o="${c}" aria-pressed="${c==='All'}">${c==='LFC'?'Levers for Change':c==='Zen'?'Zen International':c}</button>`).join('');
+$('#cf').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;co=b.dataset.o;$$('#cf .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));drawCases()});
+$('#cases').addEventListener('toggle',e=>{if(e.target.open)e.target.querySelectorAll('[data-w]').forEach(x=>requestAnimationFrame(()=>x.style.width=x.dataset.w))},true);
+$('#cases').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){tagF=b.dataset.t;drawCases();$('#work').scrollIntoView()}});
+const openCase=id=>{if(id==='pad'||id==='doff'){$('#k-'+id).scrollIntoView({block:'center'});return}
+ co='All';tagF=null;$$('#cf .chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.o==='All'));drawCases();
+ const a=$('#c-'+id);if(!a)return;const d=a.querySelector('details');d.open=true;a.scrollIntoView({block:'center'});a.classList.add('flash');setTimeout(()=>a.classList.remove('flash'),1400)};
+drawCases();
+
+/* kaizens with before/after toggle */
+$('#kz').innerHTML=kz.map((k,i)=>`<article class="kz${k.hl?' hl':''}" id="k-${k.id}"><span class="award">${k.award}</span><h3>${k.t}</h3><p class="meta">${k.org}</p><p><b>Problem.</b> ${k.ctx}</p><p><b>Fix.</b> ${k.fix}</p>
+<div class="seg" role="group" aria-label="Before or after"><button data-i="${i}" data-s="0" aria-pressed="false"><span>Before</span></button><button data-i="${i}" data-s="1" aria-pressed="true"><span>After</span></button></div>
+<span class="bv" id="bv${i}">${k.b[1]}${k.u}</span><div class="ba"><div><span>Before</span><i class="before" style="width:100%"></i><span>${k.b[0]}</span></div><div><span>After</span><i id="bi${i}" style="width:${Math.max(k.b[1]/k.b[0]*100,1)}%"></i><span>${k.b[1]}</span></div></div><p>${k.res}</p></article>`).join('');
+$('#kz').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const i=+b.dataset.i,s=+b.dataset.s,k=kz[i];
+ b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#bv'+i).textContent=k.b[s]+k.u;$('#bi'+i).style.width=(s?Math.max(k.b[1]/k.b[0]*100,1):100)+'%'});
+
+/* line-balancing lab */
+const base=[{n:'Cut',t:62},{n:'Stitch 1',t:88},{n:'Stitch 2',t:54},{n:'Check',t:70},{n:'Fold',t:41},{n:'Pack',t:58}];
+let st=base.map(s=>({...s}));
+const drawSt=()=>{$('#sts').innerHTML=st.map((s,i)=>`<div class="st"><span>${s.n}</span><input type="range" min="20" max="140" value="${s.t}" data-i="${i}" aria-label="${s.n} cycle time in seconds"><output id="o${i}">${s.t} s</output></div>`).join('')};
+const cols=$('#cols');cols.insertAdjacentHTML('beforeend',st.map((s,i)=>`<div><i id="c${i}"></i><span>${s.n}</span></div>`).join(''));
+let flowRate=60,flowT=null;
+const spawn=()=>{const f=$('#flow');if(!f)return;if(!RM&&!document.hidden){const b=document.createElement('b');f.appendChild(b);b.animate([{left:'-24px'},{left:'100%'}],{duration:4200,easing:'linear'}).onfinish=()=>b.remove()}flowT=setTimeout(spawn,flowRate*14)};
+const calc=()=>{const av=Math.max(+$('#avail').value||0,1)*60,dm=Math.max(+$('#dem').value||0,1),takt=av/dm,ts=st.map(s=>s.t),ct=Math.max(...ts),sum=ts.reduce((a,b)=>a+b,0),bi=ts.indexOf(ct);
+ const top=Math.max(ct,takt)*1.25,h=cols.clientHeight-26;
+ st.forEach((s,i)=>{const c=$('#c'+i);c.style.height=(s.t/top*h)+'px';c.classList.toggle('bn',i===bi);$('#o'+i).textContent=s.t+' s'});
+ $('#takt').style.bottom=(26+takt/top*h)+'px';$('#taktl').textContent='takt '+takt.toFixed(0)+' s';
+ const eff=sum/(st.length*ct)*100,out=Math.floor(av/ct);
+ $('#k1').textContent=takt.toFixed(0);$('#k2').textContent=ct;$('#k3').textContent=eff.toFixed(0)+'%';$('#k4').textContent=out.toLocaleString('en-IN');
+ flowRate=ct;$('#flowl').textContent=`Line pace: one piece every ${ct} s (${(3600/ct).toFixed(0)} an hour), set by ${st[bi].n}`;
+ $('#verdict').textContent=ct>takt?`${st[bi].n} is the bottleneck: ${ct-Math.round(takt)} s over takt, so the line makes ${out} against a demand of ${dm}. Move work off it or rebalance.`:`Every station is within takt. The line can make ${out} a shift against a demand of ${dm}; idle time is ${(st.length*ct-sum)} s per cycle across the line.`;
+ store.set('nkp-lab',JSON.stringify({st:st.map(s=>s.t),av:$('#avail').value,dm:$('#dem').value}));
+};
+try{const s=JSON.parse(store.get('nkp-lab')||'null');if(s&&s.st&&s.st.length===st.length){s.st.forEach((t,i)=>st[i].t=+t);$('#avail').value=s.av;$('#dem').value=s.dm}}catch(e){}
+drawSt();
+$('#sts').addEventListener('input',e=>{const i=e.target.dataset.i;if(i==null)return;st[i].t=+e.target.value;calc()});
+$('#avail').addEventListener('input',calc);$('#dem').addEventListener('input',calc);
+$('#bal').addEventListener('click',()=>{const sum=st.reduce((a,s)=>a+s.t,0),avg=Math.round(sum/st.length);let rem=sum;st.forEach((s,i)=>{s.t=i===st.length-1?rem:avg;rem-=avg});drawSt();calc();toast('Work shared evenly across stations')});
+$('#rst').addEventListener('click',()=>{st=base.map(s=>({...s}));$('#avail').value=450;$('#dem').value=400;drawSt();calc()});
+new ResizeObserver(calc).observe(cols);spawn();
+
+/* timeline */
+const S=new Date(2022,7,1),E=new Date(2026,11,1),SP=E-S;let ji=jobs.length-1,prev=S;
+$('#tl').innerHTML=jobs.map((j,i)=>{const s=new Date(...j.s),e=new Date(...j.e),gap=(s-prev)/SP*100,w=(e-s)/SP*100;prev=e;return (gap>.5?`<span style="width:${gap}%"></span>`:'')+`<button style="width:${w}%" data-j="${i}" title="${j.n}">${j.n}</button>`}).join('');
+const showJob=i=>{ji=(i+jobs.length)%jobs.length;const jb=$('#job');jb.style.animation='none';jb.offsetWidth;jb.style.animation='';const j=jobs[ji];$$('#tl button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.j===ji));
+ $('#job').innerHTML=`<div><h3>${j.n}</h3><p class="meta">${j.r}<br>${j.p}</p></div><ul>${j.b.map(x=>`<li>${x}</li>`).join('')}</ul>`};
+$('#tl').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b)showJob(+b.dataset.j)});
+$('#jp').addEventListener('click',()=>showJob(ji-1));$('#jn').addEventListener('click',()=>showJob(ji+1));
+showJob(ji);
+
+/* skills */
+const used=new Set(cases.flatMap(c=>c.tags));let kc='All';
+const drawSk=()=>{$('#sk').innerHTML=skills.filter(g=>kc==='All'||g[0]===kc).flatMap(g=>g[1]).map(s=>`<button class="${used.has(s)?'lnk':''}" data-sk="${s}" ${used.has(s)?'':'tabindex="-1" aria-disabled="true"'}>${s}</button>`).join('')};
+$('#kf').innerHTML=['All',...skills.map(g=>g[0])].map(c=>`<button class="chip" data-kc="${c}" aria-pressed="${c==='All'}">${c}</button>`).join('');
+$('#kf').addEventListener('click',e=>{const b=e.target.closest('[data-kc]');if(!b)return;kc=b.dataset.kc;$$('#kf .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));drawSk()});
+$('#sk').addEventListener('click',e=>{const b=e.target.closest('.lnk');if(!b)return;tagF=b.dataset.sk;co='All';$$('#cf .chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.o==='All'));drawCases();$('#work').scrollIntoView()});
+drawSk();
+
+/* reveal, progress bar, active nav */
+$$('.a3,.kz,.chart,.edu>div,.ct>div,.inp').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});io.observe($('.board'));$$('h2,.tl').forEach(el=>io.observe(el));
+const secs=$$('section[id]'),links=$$('nav .links a');
+const onScroll=()=>{const h=document.documentElement;$('#bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+ let cur='';for(const s of secs)if(s.getBoundingClientRect().top<120)cur=s.id;if(cur==='kaizen')cur='work';links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
 }
 </script>
 </body>
