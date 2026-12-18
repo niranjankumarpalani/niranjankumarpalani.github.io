@@ -48,7 +48,7 @@ nav .links a.on{color:var(--ink);background:var(--plane2)}
 </style>
 <div id="bar"></div>
 <nav aria-label="Sections"><div class="wrap"><b>Niranjan Kumar Palani</b>
-<div class="links"><a href="#results">Results</a><a href="#work">Case studies</a><a href="#lab">Line lab</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+<div class="links"><a href="#results">Results</a><a href="#work">Case studies</a><a href="#lab">Line lab</a><a href="#dashboards">Dashboards</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
 <button id="theme" aria-label="Switch light or dark theme" title="Theme"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div></nav>
 
 <style>
@@ -235,6 +235,29 @@ header.hero{position:relative;overflow:hidden;padding:64px 0 96px;background:var
 .nav2{display:flex;gap:8px;margin-top:12px}
 @media(max-width:720px){.job{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.dxg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+.dxc{display:block;border:2px solid var(--ink);border-radius:16px;overflow:hidden;color:var(--ink);text-decoration:none;background:var(--bg);box-shadow:8px 8px 0 var(--ink);transition:transform .18s,box-shadow .18s}
+.dxc:hover{transform:translate(-2px,-2px);box-shadow:10px 10px 0 var(--ink)}
+.dxc img{display:block;width:100%;height:auto;border-bottom:2px solid var(--ink);background:var(--plane2)}
+.dxb{padding:18px 20px 22px}.dxb h3{margin:6px 0 8px;font-size:22px}.dxb p{margin:0 0 12px;color:var(--soft)}
+.dxt{display:inline-block;background:var(--yel);color:var(--yelink);font-weight:700;font-size:13px;padding:2px 10px;border-radius:6px}
+.dxl{margin:0 0 16px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}.dxl li{border:1.5px solid var(--rule);border-radius:999px;padding:3px 11px;font-size:13.5px;font-weight:600}
+.dxi{border-radius:14px;background:var(--plane2);padding:20px}.dxi h3{margin:0 0 10px;font-size:19px}.dxi ul{margin:0 0 12px;padding-left:20px}.dxi li{margin:0 0 8px}.dxi small{color:var(--soft)}
+@media(max-width:860px){.dxg{grid-template-columns:minmax(0,1fr)}.dxc{box-shadow:5px 5px 0 var(--ink)}}
+</style>
+<section id="dashboards"><div class="wrap">
+<h2>Dashboards and analysis</h2>
+<p class="lead">I build plant dashboards that read the daily shop-floor entries and show where time and output are being lost. The one below is a demo with made-up numbers, so I can show how it works without using any client's data. Open it, change the period and look through the tabs.</p>
+<div class="dxg">
+<a class="dxc" href="dashboards/plant-demo.html"><img src="dashboards/plant-demo.jpg" width="1280" height="720" loading="lazy" alt="Screenshot of the plant performance dashboard demo showing the material flow stations and OPE cards for two plants"><div class="dxb"><span class="dxt">Interactive demo · sample data</span><h3>Plant performance dashboard</h3><p>It splits OPE into availability, performance and quality and lists the reasons behind each gap. There is a downtime Pareto, a breakdown log you can sort and search, and daily trends with a 7-day average.</p><ul class="dxl"><li>Google Apps Script</li><li>Google Sheets</li><li>Excel</li><li>This demo: HTML, CSS, JavaScript</li></ul><span class="btn pri">Open the live demo</span></div></a>
+<div class="dxi"><h3>What it shows</h3><ul>
+<li>How each plant is doing against target, in points over or under.</li>
+<li>Where the lost minutes went, by category and by reason, with planned shutdowns counted separately.</li>
+<li>Which few reasons cause most of the loss, so that is where the root-cause work starts.</li>
+<li>Whether things are improving, using a 7-day moving average next to the target line.</li></ul>
+<small>The plant versions I build read live entries from Google Sheets. This demo is a standalone copy that uses only sample data.</small></div>
+</div></div></section>
 <section id="experience"><div class="wrap">
 <h2>Experience</h2>
 <p class="lead">Aug 2022 to today, drawn to scale. Click a block, or use the arrow buttons, to step through each role.</p>

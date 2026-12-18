@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plant performance dashboard (demo) | Niranjan Kumar Palani</title>
+<meta name="description" content="A plant performance dashboard demo with sample data: OPE, downtime losses, a breakdown log and trends, by Niranjan Kumar Palani.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161615);--ink:light-dark(#111111,#ededea);--soft:light-dark(#55554f,#a9a9a3);--plane:light-dark(#d8d8d4,#2a2a28);--plane2:light-dark(#efefec,#1f1f1d);--rule:light-dark(#cfcfca,#3a3a37);--yel:#ffe600;--ok:light-dark(#157a3e,#4cd685);--bad:light-dark(#c4320a,#ff7a4d);--p2:light-dark(#a87b00,#ffe600)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.demo{background:var(--yel);color:#111;font-weight:700;font-size:14px;text-align:center;padding:8px 12px}
+header{background:var(--ink);color:var(--bg);padding:18px 0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header h1{margin:0;font-size:22px;line-height:1.2}header p{margin:2px 0 0;font-size:14px;opacity:.8}
+header a{color:var(--bg);font-weight:700;border:1.5px solid currentColor;border-radius:999px;padding:8px 14px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--rule);background:var(--plane2)}
+.tabs .wrap{display:flex;gap:4px;min-width:max-content}
+.tabs button{flex:none;background:none;border:0;border-bottom:4px solid transparent;padding:14px 14px 10px;font-weight:700;color:var(--soft);white-space:nowrap;cursor:pointer;min-height:48px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--yel)}
+.bar{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;padding:14px 0}
+.grp{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.grp>span{font-size:13px;color:var(--soft);font-weight:600;margin-right:2px}
+.chip{border:1.5px solid var(--ink);background:none;border-radius:999px;padding:7px 14px;min-height:40px;font-weight:600;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.note{color:var(--soft);font-size:14px;margin:0 0 14px}
+h2{font-size:19px;margin:26px 0 10px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.st{border:1.5px solid var(--rule);border-top:5px solid var(--ink);border-radius:10px;padding:12px;background:var(--bg)}
+.st small{display:flex;justify-content:space-between;color:var(--soft);font-weight:700;font-size:12px}
+.st b{display:block;font-size:17px;margin:2px 0 6px}.st div{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}.st div span:last-child{color:var(--ink);font-weight:700}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--ok);display:inline-block}.dot.r{background:var(--bad)}
+.plants{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px}
+.pl{border:1.5px solid var(--rule);border-radius:12px;padding:14px;background:var(--plane2)}
+.pl h3{margin:0 0 10px;font-size:17px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}
+.k{background:var(--bg);border-radius:8px;border-top:4px solid var(--ok);padding:9px 10px}.k.bad{border-top-color:var(--bad)}
+.k small{display:block;color:var(--soft);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.k b{font-size:24px;line-height:1.2}.k em{display:block;font-style:normal;font-size:12.5px;color:var(--ok);font-weight:600}.k.bad em{color:var(--bad)}
+.why{margin:10px 0 0;padding:0;list-style:none;font-size:14px}.why li{padding:3px 0;border-top:1px dashed var(--rule)}
+.why .dn{color:var(--bad);font-weight:700}
+.chart{border:1.5px solid var(--rule);border-radius:12px;padding:10px;background:var(--bg)}
+.chart svg{width:100%;height:auto;display:block}
+.tbl{overflow-x:auto;border:1.5px solid var(--rule);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--rule);white-space:nowrap}
+th{background:var(--plane2);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
+th button{background:none;border:0;font-weight:700;text-transform:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;padding:0}
+td.n,th.n{text-align:right}td.lo{color:var(--bad);font-weight:700}
+.lb{display:grid;grid-template-columns:minmax(120px,210px) 1fr 74px;gap:6px 10px;align-items:center;font-size:14px}
+.lb .tr{background:var(--plane2);border-radius:5px;height:18px;overflow:hidden}.lb .tr i{display:block;height:100%;background:var(--ink);border-radius:5px}
+.lb .v{text-align:right;font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:18px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.tools select,.tools input{border:1.5px solid var(--ink);background:var(--bg);border-radius:8px;padding:8px 10px;min-height:40px}
+.read{min-height:24px;font-size:14px;font-weight:600;margin:6px 2px}
+.about{margin:34px 0 40px;padding:16px;border:1.5px solid var(--rule);border-radius:12px;background:var(--plane2);font-size:14.5px;color:var(--soft)}
+.about b{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Demo with sample data. The numbers are made up and are not from any client or employer.</div>
+<header><div class="wrap"><div><h1>Plant performance dashboard</h1><p>Demo Steel Works (fictional) · Plant 1 and Plant 2 · as on 17 Dec 2026</p></div><a href="../#dashboards">&larr; Back to portfolio</a></div></header>
+<div class="tabs" role="tablist" aria-label="Dashboard views"><div class="wrap" id="tabs"></div></div>
+<main class="wrap">
+<div class="bar" id="bar"></div>
+<div id="view" role="tabpanel" tabindex="-1"></div>
+<div class="about">About this demo. A random number generator with a fixed seed made every number here, so you always see the same sample year, 1 Jan to 17 Dec 2026. OPE is availability times performance times quality. Planned shutdowns are left out of availability by default, and you can switch them back in. The plant versions I build run on Google Apps Script and Google Sheets. This copy is standalone and uses no client data.</div>
+</main>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+try{const t=localStorage.getItem('nkp-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}
+/* ---------- seeded sample data ---------- */
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=rng(20261217),pick=a=>a[Math.floor(R()*a.length)],clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const gauss=()=>{let u=0;while(!u)u=R();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*R())};
+const CATS={Electrical:['Furnace transformer trip','Panel fault','Power dip'],Mechanical:['Roll bearing change','Gearbox oil leak','Conveyor chain break'],Production:['Mould change','Waiting for crew','Process delay'],Utilities:['Cooling water pressure low','Compressed air drop'],Material:['Scrap charge delay','Billet shortage']};
+const CW=[];[['Electrical',28],['Mechanical',27],['Production',25],['Utilities',10],['Material',10]].forEach(([c,n])=>{for(let i=0;i<n;i++)CW.push(c)});
+const UNITS=['Furnace A','Furnace B','Caster','Rolling mill'],ACTS=['Reset and monitor','Replaced part','Escalated to maintenance','Spare ordered','Operator briefed'];
+const N=351,D0=Date.UTC(2026,0,1),MON='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),BASE=[1000,780],PN=['Plant 1','Plant 2'];
+const fmtD=i=>{const d=new Date(D0+i*864e5);return d.getUTCDate()+' '+MON[d.getUTCMonth()]};
+const days=[],ev=[],byDay=Array.from({length:N},()=>[]);
+for(let i=0;i<N;i++)for(let p=0;p<2;p++){
+  const planned=(i+p*11)%38===0?Math.round(480+R()*900):0;let unp=0;const k=Math.floor(R()*3.3);
+  for(let e=0;e<k;e++){const cat=pick(CW),min=Math.min(240,Math.round(12+Math.exp(gauss()*.8+3.4)));unp+=min;ev.push({d:i,p,unit:pick(UNITS),cat,reason:pick(CATS[cat]),min,act:pick(ACTS)})}
+  unp=Math.min(unp,1440-planned-60);
+  const P=clamp(1+gauss()*.025,.92,1.07),Q=clamp(.925+gauss()*.018,.87,.97),up=1440-planned-unp,melt=BASE[p]*up/1440*P;
+  const r={i,p,planned,unp,up,P,Q,melt,cast:melt*.99,rolled:melt*.99*.97,good:melt*Q,scrap:melt*1.06*(1+gauss()*.02)};days.push(r);byDay[i].push(r);
+}
+const TG={A:.95,P:1,Q:.92,OPE:.95*1*.92};
+const WIN={'7d':[N-7,N,'Last 7 days'],mtd:[334,N,'Month to date'],'30d':[N-30,N,'Last 30 days'],ytd:[0,N,'Year to date']};
+function agg(rows,excl){let up=0,den=0,ps=0,qs=0,n=0,o={melt:0,cast:0,rolled:0,good:0,scrap:0,planned:0,unp:0};
+  for(const r of rows){up+=r.up;den+=excl?1440-r.planned:1440;ps+=r.P;qs+=r.Q;n++;for(const k in o)o[k]+=r[k]}
+  const A=up/den,P=ps/n,Q=qs/n;return{A,P,Q,OPE:A*P*Q,n,...o}}
+const rowsIn=(a,b,pl)=>days.filter(r=>r.i>=a&&r.i<b&&pl.includes(r.p));
+/* ---------- state ---------- */
+const S={tab:'overview',win:'mtd',excl:true,pl:[0,1],metric:'OPE',cat:'All',q:'',sk:'d',sd:-1,more:40};
+const TABS=[['overview','Overview'],['ope','OPE'],['losses','Losses'],['log','Breakdown log'],['trends','Trends']];
+const cw=()=>clamp((document.getElementById('view')||document.body).clientWidth-24,300,820);
+const pc=x=>(x*100).toFixed(1)+'%',t0=x=>Math.round(x).toLocaleString('en-IN')+' t',mn=x=>Math.round(x).toLocaleString('en-IN');
+const chips=(items,cur,key,multi)=>items.map(([v,l])=>`<button class="chip" data-k="${key}" data-v="${v}" aria-pressed="${String(v)===String(cur)}">${l}</button>`).join('');
+const plantChips=()=>chips([['01','Both plants'],['0','Plant 1'],['1','Plant 2']],S.pl.join(''),'pl');
+/* ---------- charts ---------- */
+function barsOPE(pl,a,b){const from=Math.max(a,b-60),vals=[];for(let i=from;i<b;i++){const g=agg(byDay[i].filter(r=>pl.includes(r.p)),S.excl);vals.push([i,g.OPE])}
+  const W=cw(),H=W<500?200:230,L=40,B=26,T=10,bw=(W-L-6)/vals.length,y=v=>T+(H-T-B)*(1-(v-.6)/.4);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily OPE against target">`;
+  [.6,.7,.8,.9,1].forEach(v=>s+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--soft)">${Math.round(v*100)}%</text>`);
+  vals.forEach(([i,v],k)=>s+=`<rect x="${L+k*bw+1}" y="${y(Math.max(v,.6))}" width="${Math.max(bw-2,1)}" height="${y(.6)-y(Math.max(v,.6))}" fill="${v>=TG.OPE?'var(--ok)':'var(--bad)'}"><title>${fmtD(i)}: ${pc(v)}</title></rect>`);
+  s+=`<line x1="${L}" x2="${W}" y1="${y(TG.OPE)}" y2="${y(TG.OPE)}" stroke="var(--ink)" stroke-dasharray="5 4" stroke-width="1.5"/><text x="${W-4}" y="${y(TG.OPE)-5}" text-anchor="end" font-size="11" font-weight="700" fill="var(--ink)">Target ${pc(TG.OPE)}</text>`;
+  [0,Math.floor(vals.length/2),vals.length-1].forEach(k=>s+=`<text x="${L+k*bw+bw/2}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--soft)">${fmtD(vals[k][0])}</text>`);
+  return s+'</svg>'}
+function seriesFor(metric,pl,a,b){const out=[];for(let i=a;i<b;i++){const rs=byDay[i].filter(r=>pl.includes(r.p)),g=agg(rs,S.excl);out.push(metric==='good'?g.good:g[metric])}return out}
+function lineChart(vals,a,tg,isPct){const W=cw(),H=W<500?210:250,L=48,B=26,T=12,lo=Math.min(...vals,tg??1e9),hi=Math.max(...vals,tg??-1e9),pad=(hi-lo)*.1||1,mnv=lo-pad,mxv=hi+pad;
+  const x=k=>L+(W-L-8)*k/Math.max(vals.length-1,1),y=v=>T+(H-T-B)*(1-(v-mnv)/(mxv-mnv)),f=v=>isPct?Math.round(v*100)+'%':Math.round(v).toLocaleString('en-IN');
+  const ma=vals.map((_,k)=>{const s=vals.slice(Math.max(0,k-6),k+1);return s.reduce((p,c)=>p+c,0)/s.length});
+  let s=`<svg id="lc" viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily trend with 7-day moving average">`;
+  for(let g=0;g<=4;g++){const v=mnv+(mxv-mnv)*g/4;s+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--soft)">${f(v)}</text>`}
+  if(tg!=null)s+=`<line x1="${L}" x2="${W}" y1="${y(tg)}" y2="${y(tg)}" stroke="var(--ink)" stroke-dasharray="5 4"/><text x="${W-4}" y="${y(tg)-5}" text-anchor="end" font-size="11" font-weight="700" fill="var(--ink)">Target ${f(tg)}</text>`;
+  s+=`<polyline fill="none" stroke="var(--soft)" stroke-opacity=".55" stroke-width="1" points="${vals.map((v,k)=>x(k)+','+y(v)).join(' ')}"/><polyline fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round" points="${ma.map((v,k)=>x(k)+','+y(v)).join(' ')}"/>`;
+  [0,.25,.5,.75,1].forEach(q=>{const k=Math.round((vals.length-1)*q);s+=`<text x="${x(k)}" y="${H-8}" text-anchor="${q===0?'start':q===1?'end':'middle'}" font-size="11" fill="var(--soft)">${fmtD(a+k)}</text>`});
+  s+=`<line id="cx" x1="0" x2="0" y1="${T}" y2="${H-B}" stroke="var(--yel)" stroke-width="2" visibility="hidden"/></svg>`;
+  return{svg:s,ma,f,x:k=>x(k),W,L}}
+/* ---------- views ---------- */
+function bar(){const w=['7d','mtd','30d','ytd'].map(k=>[k,WIN[k][2]]);
+  let h=`<div class="grp"><span>Period</span>${chips(w,S.win,'win')}</div>`;
+  if(S.tab==='overview'||S.tab==='ope'||S.tab==='trends')h+=`<div class="grp"><span>Planned shutdown</span>${chips([['1','Left out'],['0','Included']],S.excl?'1':'0','excl')}</div>`;
+  if(S.tab!=='overview')h+=`<div class="grp"><span>Plant</span>${plantChips()}</div>`;
+  $('#bar').innerHTML=h}
+function overview(){const [a,b]=WIN[S.win],all=agg(rowsIn(a,b,[0,1]),S.excl);
+  const grp=(u,pl)=>ev.filter(e=>e.d>=a&&e.d<b&&u.includes(e.unit)).reduce((s,e)=>s+e.min,0)/((b-a)*2);
+  const st=[['STN-01','Scrap yard','Received',t0(all.scrap),'Cover days',(9+(all.scrap%7)).toFixed(1)+' d',true],
+   ['STN-02','Furnaces','Melted',t0(all.melt),'Heats',mn(all.melt/32),grp(['Furnace A','Furnace B'])<58],
+   ['STN-03','Caster','Cast',t0(all.cast),'Yield','99.0%',grp(['Caster'])<24],
+   ['STN-04','Rolling mill','Rolled',t0(all.rolled),'Hot rolling','96.0%',grp(['Rolling mill'])<30],
+   ['STN-05','Output','Good output',t0(all.good),'OPE',pc(all.OPE),all.OPE>=TG.OPE]];
+  let h=`<p class="note">${WIN[S.win][2]}: ${fmtD(a)} to ${fmtD(b-1)}. Tonnes and percentages are sample values.</p><h2 style="margin-top:0">Material flow</h2><div class="flow">`+st.map(s=>`<div class="st"><small><span>${s[0]}</span><span class="dot ${s[6]?'':'r'}" title="${s[6]?'On track':'Needs attention'}"></span></small><b>${s[1]}</b><div><span>${s[2]}</span><span>${s[3]}</span></div><div><span>${s[4]}</span><span>${s[5]}</span></div></div>`).join('')+'</div><h2>OPE: availability × performance × quality</h2><div class="plants">';
+  [0,1].forEach(p=>{const g=agg(rowsIn(a,b,[p]),S.excl),g2=agg(rowsIn(a,b,[p]),!S.excl);
+    const kp=(l,v,t)=>{const d=(v-t)*100,ok=d>=-.05,z=Math.abs(d)<.05,tt=Math.round(t*1000)/10;return`<div class="k ${ok?'':'bad'}"><small>${l}</small><b>${pc(v)}</b><em>${z?'✓ on target '+tt+'%':(ok?'✓':'▼')+' '+Math.abs(d).toFixed(1)+' pts '+(ok?'over':'under')+' '+tt+'%'}</em></div>`};
+    const top=Object.entries(ev.filter(e=>e.d>=a&&e.d<b&&e.p===p).reduce((o,e)=>(o[e.cat]=(o[e.cat]||0)+e.min,o),{})).sort((x,y)=>y[1]-x[1]).slice(0,3);
+    h+=`<div class="pl"><h3>${PN[p]} <span style="font-weight:500;color:var(--soft);font-size:14px">· ${g.n} production days</span></h3><div class="kp">${kp('OPE',g.OPE,TG.OPE)}${kp('Availability',g.A,TG.A)}${kp('Performance',g.P,TG.P)}${kp('Quality',g.Q,TG.Q)}</div><ul class="why"><li>Planned shutdown ${S.excl?'left out':'included'}. ${S.excl?'With it included':'Left out'}: availability ${pc(g2.A)}, OPE ${pc(g2.OPE)}.</li><li class="dn">Unplanned loss ${mn(g.unp)} min · ${top.map(([c,m])=>c+' '+mn(m)).join(' · ')||'none'}</li><li>Planned shutdown ${mn(g.planned)} min in this period.</li></ul></div>`});
+  return h+'</div>'}
+function opeView(){const [a,b]=WIN[S.win],g=agg(rowsIn(a,b,S.pl),S.excl);
+  let h=`<p class="note">Daily OPE for ${S.pl.map(p=>PN[p]).join(' and ')} (last ${Math.min(60,b-a)} days of the period). Green bars meet the ${pc(TG.OPE)} target and red bars miss it. OPE for the whole period is ${pc(g.OPE)}.</p><div class="chart">${barsOPE(S.pl,a,b)}</div><h2>Month by month</h2><div class="tbl"><table><thead><tr><th>Month</th><th class="n">Availability</th><th class="n">Performance</th><th class="n">Quality</th><th class="n">OPE</th><th class="n">Good output</th></tr></thead><tbody>`;
+  for(let m=0;m<12;m++){const s0=Math.round((Date.UTC(2026,m,1)-D0)/864e5),e0=Math.min(N,Math.round((Date.UTC(2026,m+1,1)-D0)/864e5));if(s0>=N)break;const q=agg(rowsIn(s0,e0,S.pl),S.excl),c=(v,t)=>`<td class="n ${Math.round(v*1000)<Math.round(t*1000)?'lo':''}">${pc(v)}</td>`;
+    h+=`<tr><td>${MON[m]}${e0-s0<28?' (to date)':''}</td>${c(q.A,TG.A)}${c(q.P,TG.P)}${c(q.Q,TG.Q)}${c(q.OPE,TG.OPE)}<td class="n">${t0(q.good)}</td></tr>`}
+  return h+'</tbody></table></div><p class="note" style="margin-top:8px">Red figures are below target: availability 95%, performance 100%, quality 92%.</p>'}
+function losses(){const [a,b]=WIN[S.win],es=ev.filter(e=>e.d>=a&&e.d<b&&S.pl.includes(e.p)),tot=es.reduce((s,e)=>s+e.min,0)||1,pl=days.filter(r=>r.i>=a&&r.i<b&&S.pl.includes(r.p)).reduce((s,r)=>s+r.planned,0);
+  const by=k=>Object.entries(es.reduce((o,e)=>(o[e[k]]=(o[e[k]]||0)+e.min,o),{})).sort((x,y)=>y[1]-x[1]);
+  const rows=(l,mx,fn)=>l.map(([n,m])=>`<div>${n}</div><div class="tr"><i style="width:${m/mx*100}%"></i></div><div class="v">${fn?fn(m):mn(m)+' min'}</div>`).join('');
+  const cat=by('cat'),rs=by('reason').slice(0,8);let cum=0;
+  return`<p class="note">Unplanned downtime for ${S.pl.map(p=>PN[p]).join(' and ')}, ${WIN[S.win][2].toLowerCase()}: ${mn(tot)} min. Planned shutdown (${mn(pl)} min) is shown separately and is not counted here.</p><div class="two"><div><h2 style="margin-top:0">By category</h2><div class="lb">${rows(cat,cat[0]?cat[0][1]:1)}</div></div><div><h2 style="margin-top:0">Top reasons (Pareto)</h2><div class="lb">${rs.map(([n,m])=>{cum+=m;return`<div>${n}</div><div class="tr"><i style="width:${m/rs[0][1]*100}%"></i></div><div class="v">${mn(m)} min · ${Math.round(cum/tot*100)}%</div>`}).join('')}</div></div></div><p class="note" style="margin-top:12px">The percentage is the running share of all unplanned minutes. The top few reasons are where to start.</p>`}
+function logView(){const [a,b]=WIN[S.win];let es=ev.filter(e=>e.d>=a&&e.d<b&&S.pl.includes(e.p));if(S.cat!=='All')es=es.filter(e=>e.cat===S.cat);if(S.q){const q=S.q.toLowerCase();es=es.filter(e=>(e.reason+e.unit+e.act).toLowerCase().includes(q))}
+  const K={d:e=>e.d,p:e=>e.p,unit:e=>e.unit,cat:e=>e.cat,reason:e=>e.reason,min:e=>e.min,act:e=>e.act};es.sort((x,y)=>{const u=K[S.sk](x),v=K[S.sk](y);return(u>v?1:u<v?-1:0)*S.sd});
+  const th=(k,l,n)=>`<th class="${n?'n':''}" aria-sort="${S.sk===k?(S.sd>0?'ascending':'descending'):'none'}"><button data-sort="${k}">${l}${S.sk===k?(S.sd>0?' ▲':' ▼'):''}</button></th>`;
+  return`<div class="tools"><label>Category <select id="cat">${['All',...Object.keys(CATS)].map(c=>`<option ${c===S.cat?'selected':''}>${c}</option>`).join('')}</select></label><input id="q" type="search" placeholder="Search reason, unit or action" aria-label="Search breakdown log" value="${S.q.replace(/"/g,'&quot;')}"></div><p class="note">${es.length} events, ${mn(es.reduce((s,e)=>s+e.min,0))} minutes. Click a column heading to sort.</p><div class="tbl"><table><thead><tr>${th('d','Date')}${th('p','Plant')}${th('unit','Unit')}${th('cat','Category')}${th('reason','Reason')}${th('min','Minutes',1)}${th('act','Action taken')}</tr></thead><tbody>${es.slice(0,S.more).map(e=>`<tr><td>${fmtD(e.d)}</td><td>${PN[e.p]}</td><td>${e.unit}</td><td>${e.cat}</td><td>${e.reason}</td><td class="n">${e.min}</td><td>${e.act}</td></tr>`).join('')||'<tr><td colspan="7">No events match.</td></tr>'}</tbody></table></div>${es.length>S.more?`<p><button class="chip" id="more">Show 40 more</button></p>`:''}`}
+let LC=null;
+function trends(){const [a,b]=WIN[S.win],m=S.metric,vals=seriesFor(m,S.pl,a,b),isP=m!=='good',tg=m==='good'?null:TG[m];LC=lineChart(vals,a,tg,isP);
+  const lbl={OPE:'OPE',A:'Availability',P:'Performance',Q:'Quality',good:'Good output (t)'};
+  return`<div class="grp" style="margin-bottom:10px"><span>Metric</span>${chips(Object.entries(lbl),m,'metric')}</div><p class="note">Thin line: daily value. Thick line: 7-day moving average. Move over the chart to read a day.</p><div class="chart">${LC.svg}</div><div class="read" id="read" aria-live="polite">Latest day (${fmtD(b-1)}): ${isP?pc(vals[vals.length-1]):t0(vals[vals.length-1])} · 7-day average ${isP?pc(LC.ma[LC.ma.length-1]):t0(LC.ma[LC.ma.length-1])}</div>`}
+function render(){bar();$('#tabs').innerHTML=TABS.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${k===S.tab}">${l}</button>`).join('');
+  $('#view').innerHTML={overview,ope:opeView,losses,log:logView,trends}[S.tab]();
+  if(S.tab==='trends'&&LC){const svg=$('#lc'),[a,b]=WIN[S.win],vals=seriesFor(S.metric,S.pl,a,b),isP=S.metric!=='good';
+    const mv=e=>{const r=svg.getBoundingClientRect(),vx=(e.clientX-r.left)/r.width*LC.W,k=clamp(Math.round((vx-LC.L)/(LC.W-LC.L-8)*(vals.length-1)),0,vals.length-1),cx=$('#cx');cx.setAttribute('x1',LC.x(k));cx.setAttribute('x2',LC.x(k));cx.setAttribute('visibility','visible');
+      $('#read').textContent=`${fmtD(a+k)}: ${isP?pc(vals[k]):t0(vals[k])} · 7-day average ${isP?pc(LC.ma[k]):t0(LC.ma[k])}`};svg.addEventListener('pointermove',mv);svg.addEventListener('pointerdown',mv)}
+}
+let lw=0;addEventListener('resize',()=>{clearTimeout(lw);lw=setTimeout(()=>{if(['ope','trends'].includes(S.tab))render()},150)});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.tab){S.tab=t.dataset.tab;S.more=40;try{history.replaceState(null,'','#'+S.tab)}catch(x){}render();return}
+  if(t.dataset.k){const k=t.dataset.k,v=t.dataset.v;if(k==='win')S.win=v;if(k==='excl')S.excl=v==='1';if(k==='pl')S.pl=v.split('').map(Number);if(k==='metric')S.metric=v;S.more=40;render();return}
+  if(t.dataset.sort){const k=t.dataset.sort;S.sd=S.sk===k?-S.sd:1;S.sk=k;render();return}
+  if(t.id==='more'){S.more+=40;render()}});
+document.addEventListener('change',e=>{if(e.target.id==='cat'){S.cat=e.target.value;S.more=40;render()}});
+document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;S.more=40;const p=e.target.selectionStart;render();const q=$('#q');q.focus();q.setSelectionRange(p,p)}});
+const h0=location.hash.slice(1);if(TABS.some(t=>t[0]===h0))S.tab=h0;render();
+</script>
+</body>
+</html>
